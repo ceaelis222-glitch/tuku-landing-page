@@ -1,0 +1,914 @@
+/* ============================================================================
+   TUKU - Estilos de la landing (styles.css)
+
+   Idea general: "mobile-first". Los estilos base son para celular (una columna);
+   al final del archivo, las reglas @media agregan columnas cuando la pantalla es más ancha.
+
+   Orden del archivo:
+     1. Colores y variables         5. Formularios y botones
+     2. Modos de accesibilidad      6. Etiquetas, tablas y pie
+     3. Base de la página           7. Pestañas
+     4. Cabecera y portada          8. Aviso emergente y pantallas grandes
+   Los colores de texto sobre fondo azul o terracota fueron revisados con contraste AA (4,5:1).
+   Sobre el ámbar siempre se usa texto azul marino.
+   ============================================================================ */
+
+
+/* ---------- 0. TIPOGRAFÍA ----------
+   Nunito (licencia libre). Los archivos están en assets/fonts, así que no se necesita internet.
+   Si el archivo no carga, el navegador usa Arial. */
+@font-face {
+  font-family: "Nunito";
+  src: url("../assets/fonts/nunito-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Nunito";
+  src: url("../assets/fonts/nunito-latin-700-normal.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Nunito";
+  src: url("../assets/fonts/nunito-latin-800-normal.woff2") format("woff2");
+  font-weight: 800;
+  font-display: swap;
+}
+
+
+/* ---------- 1. COLORES Y VARIABLES ----------
+   Se definen una sola vez. Si cambia una variable, cambia en toda la página. */
+:root {
+  --navy: #121C3B;     /* azul marino: cabecera, portada y texto principal */
+  --blue: #1D4ED8;     /* azul: botones principales */
+  --amber: #FFB800;    /* ámbar: avisos (solo con texto marino) */
+  --terra: #A8402C;    /* terracota: alertas y errores */
+  --green: #2E7D4F;    /* verde: estado "resuelta" */
+
+  --bg: #FAF6EF;       /* fondo de la página (crema cálido) */
+  --card: #FFFFFF;     /* fondo de tarjetas y campos */
+  --tx: #121C3B;       /* color del texto */
+  --bd: #6B7685;       /* borde de los campos */
+  --cb: #E6DDCB;       /* borde de tarjetas y líneas suaves */
+  --sombra: 0 2px 10px rgba(18, 28, 59, 0.08); /* sombra suave de las tarjetas */
+  --alerta-bg: #FFF4F0; /* fondo de la tarjeta de alerta */
+  --on: #FFFFFF;       /* texto sobre botones azules o terracota */
+  --head: #121C3B;     /* fondo de la cabecera */
+  --headtx: #FFFFFF;   /* texto de la cabecera */
+
+  --hov: #E6EDFC;      /* fondo al pasar el cursor por un botón de borde */
+  --blue-h: #1A43B8;   /* azul al pasar el cursor */
+  --terra-h: #8C3322;  /* terracota al pasar el cursor */
+}
+
+
+/* ---------- 2. MODOS DE ACCESIBILIDAD ----------
+   JavaScript agrega la clase "big" o "hc" a <html>.
+   Como todo usa rem y variables, basta con cambiar estas pocas líneas. */
+
+/* Texto grande: 1rem pasa de 16 px a 20 px y todo crece en proporción. */
+html {
+  font-size: 100%;
+  scroll-padding-top: 7rem; /* deja espacio para la cabecera fija al saltar a una sección */
+}
+
+html.big {
+  font-size: 125%;
+}
+
+/* Alto contraste: fondo negro, texto blanco y colores claros. */
+html.hc {
+  --bg: #000;
+  --card: #000;
+  --tx: #fff;
+  --bd: #fff;
+  --cb: #fff;
+  --blue: #8DB8FF;
+  --terra: #FF9A85;
+  --green: #8BE5AA;
+  --on: #000;
+  --head: #fff;
+  --headtx: #000;
+  --hov: #222;
+  --blue-h: #B5D2FF;
+  --terra-h: #FFC2B5;
+  --sombra: none;
+  --alerta-bg: #000;
+}
+
+
+/* ---------- 3. BASE DE LA PÁGINA ---------- */
+
+* {
+  box-sizing: border-box; /* el ancho incluye el relleno y el borde: más fácil de calcular */
+}
+
+[hidden] {
+  display: none !important; /* el atributo hidden siempre oculta */
+}
+
+img {
+  max-width: 100%; /* las imágenes nunca se salen de la pantalla */
+  height: auto;
+  display: block;
+}
+
+body {
+  margin: 0;
+  font: 1rem/1.6 Nunito, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--tx);
+}
+
+section {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+}
+
+h2 {
+  font-size: 1.7rem;
+  margin: 0 0 1.2rem;
+  font-weight: 800;
+}
+
+/* Barrita ámbar decorativa bajo cada título de sección */
+h2::after {
+  content: "";
+  display: block;
+  width: 3rem;
+  height: 4px;
+  margin-top: 0.4rem;
+  border-radius: 4px;
+  background: var(--amber);
+}
+
+/* Íconos SVG: heredan el color del texto */
+.ico {
+  width: 1.1em;
+  height: 1.1em;
+  flex: none;
+  vertical-align: -0.2em;
+}
+
+h3 {
+  font-size: 1.15rem;
+  margin: 0 0 0.6rem;
+}
+
+/* Foco visible: el contorno que ve quien navega con teclado. */
+:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
+}
+
+.top :focus-visible,
+.demo :focus-visible,
+.hero :focus-visible {
+  outline-color: var(--amber); /* sobre fondos oscuros el contorno es ámbar */
+}
+
+/* Enlace "Saltar al contenido": invisible hasta que el teclado lo enfoca. */
+.skip {
+  position: absolute;
+  left: -999px;
+}
+
+.skip:focus {
+  left: 0.5rem;
+  top: 0.5rem;
+  z-index: 20;
+  background: #fff;
+  color: #000;
+  padding: 0.5rem;
+}
+
+
+/* ---------- 4. CABECERA Y PORTADA ---------- */
+
+/* Banda "Modo demostración" */
+.demo {
+  background: var(--amber);
+  color: #121C3B;
+  padding: 0.4rem 1rem;
+  text-align: center;
+  font-weight: 700;
+}
+
+.demo .btn {
+  background: #121C3B;
+  color: #fff;
+  min-height: 44px;
+  margin-left: 0.5rem;
+}
+
+/* Cabecera fija arriba (sticky) con logo, botones de accesibilidad y menú */
+.top {
+  top: 0;
+  z-index: 10;
+  background: var(--head);
+  color: var(--headtx);
+  padding: 0.5rem 1rem;
+  display: flex;        /* flexbox: pone los elementos en fila... */
+  flex-wrap: wrap;      /* ...y los baja a otra línea si no caben */
+  align-items: center;
+  gap: 0.5rem 1rem;
+}
+
+.top .btn.s {
+  color: var(--headtx);
+  border-color: var(--headtx);
+  white-space: nowrap; /* el texto del botón no se parte en dos líneas */
+  margin: 0;
+  padding: 0.4rem 0.7rem;
+  font-size: 0.95rem;
+}
+
+/* Botón activo (Texto grande / Alto contraste): fondo ámbar */
+.top .btn.s[aria-pressed=true] {
+  background: var(--amber);
+  color: #121C3B;
+  border-color: var(--amber);
+}
+
+/* En alto contraste la cabecera es blanca: el botón activo pasa a negro con texto blanco */
+html.hc .top .btn.s[aria-pressed=true] {
+  background: #000;
+  color: #fff;
+  border-color: #000;
+}
+
+.logo {
+  font-size: 1.4rem;
+  font-weight: 800;
+}
+
+/* Búho pequeño del logo: círculo blanco para que se vea sobre la cabecera oscura */
+.logo img {
+  display: inline-block;
+  width: 2.2rem;
+  height: 2.2rem;
+  padding: 0.15rem;
+  background: #fff;
+  border-radius: 50%;
+  vertical-align: middle;
+}
+
+.a11y {
+  display: flex;
+  flex-wrap: wrap;   /* si los 3 botones no caben en una línea, bajan a la siguiente */
+  flex-basis: 100%;  /* en celular los botones ocupan su propia línea, debajo del logo */
+  gap: 0.5rem;
+}
+
+/* Menú: en celular ocupa toda la línea y se desliza de lado si no cabe */
+.top nav {
+  flex-basis: 100%;
+  overflow-x: auto;
+}
+
+.top ul {
+  display: flex;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  white-space: nowrap;
+}
+
+.top nav a {
+  color: var(--headtx);
+  display: inline-block;
+  padding: 0.6rem 0.2rem;
+  min-height: 44px; /* tamaño mínimo cómodo para el dedo */
+  font-weight: 700;
+}
+
+/* Portada: en celular el búho va arriba y el texto debajo; en pantallas grandes, en dos columnas */
+.hero {
+  max-width: none;   /* la portada ocupa todo el ancho (las demás secciones se limitan a 72rem) */
+  background: var(--navy);
+  color: #fff;
+  padding: 2.5rem 1rem;
+}
+
+.hero-in {
+  max-width: 72rem;
+  margin: 0 auto;
+  display: grid;
+  gap: 1.2rem;
+  justify-items: center;
+  text-align: center;
+}
+
+.hero h1 {
+  font-size: 2rem;
+  line-height: 1.15;
+  margin: 0 0 0.8rem;
+  font-weight: 800;
+}
+
+.hero p {
+  max-width: 46ch;
+  margin: 0 auto 1.2rem;
+  font-size: 1.1rem;
+}
+
+.dest {
+  color: var(--amber); /* palabra destacada del título */
+}
+
+.hero .btn {
+  background: var(--amber);
+  color: #121C3B;
+}
+
+.buho {
+  width: 10rem;
+  height: 10rem;
+  padding: 0.6rem;
+  background: #fff;      /* el búho es oscuro: va sobre un círculo blanco para que se vea en la portada */
+  border-radius: 50%;
+  box-shadow: 0 0 0 6px rgba(255, 184, 0, 0.4);
+}
+
+/* En alto contraste, las zonas oscuras se pasan a negro/blanco puro */
+html.hc .hero {
+  background: #000;
+  border-bottom: 2px solid #fff;
+}
+
+html.hc .hero .btn {
+  background: #fff;
+  color: #000;
+}
+
+html.hc .demo,
+html.hc .demo .btn {
+  background: #fff;
+  color: #000;
+  border: 2px solid #000;
+}
+
+
+/* ---------- 5. FORMULARIOS Y BOTONES ---------- */
+
+/* Tarjetas */
+.card {
+  background: var(--card);
+  border: 1px solid var(--cb);
+  border-radius: 1rem;
+  box-shadow: var(--sombra);
+  padding: 1.2rem;
+}
+
+html.hc .card {
+  border-width: 2px; /* en alto contraste el borde es más grueso */
+}
+
+/* La alerta es lo más importante del panel: borde grueso a la izquierda y fondo tenue */
+.card.alerta {
+  border-color: var(--terra);
+  border-left-width: 8px;
+  background: var(--alerta-bg);
+}
+
+/* Sección "Por qué existe TUKU" */
+.grid3 {
+  display: grid;
+  gap: 1rem;
+  margin-bottom: 0.8rem;
+}
+
+.dato p {
+  margin: 0;
+}
+
+.cifra {
+  font-size: 2.6rem;
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--terra);
+}
+
+.fuente {
+  margin: 0 0 1rem;
+  font-size: 0.95rem;
+}
+
+.sub {
+  margin-top: 1.2rem;
+}
+
+.hallazgos {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.6rem;
+}
+
+.hallazgos li {
+  padding: 0.6rem 1rem;
+  border-left: 5px solid var(--amber);
+  background: var(--card);
+  border-radius: 0 0.6rem 0.6rem 0;
+}
+
+/* Sección "Cómo funciona": 3 pasos numerados */
+.pasos {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 1rem;
+}
+
+.num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  margin-bottom: 0.5rem;
+  border-radius: 50%;
+  background: var(--blue);
+  color: var(--on);
+  font-weight: 800;
+}
+
+.pasos p {
+  margin: 0;
+}
+
+/* Preguntas frecuentes: <details> se abre y se cierra sin JavaScript */
+details {
+  margin-bottom: 0.6rem;
+  padding: 0.2rem 1rem;
+  background: var(--card);
+  border: 1px solid var(--cb);
+  border-radius: 0.8rem;
+}
+
+html.hc details {
+  border-width: 2px;
+}
+
+summary {
+  min-height: 44px;
+  padding: 0.6rem 0;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+details p {
+  margin: 0 0 0.8rem;
+}
+
+/* Equipo: tarjetas con las iniciales dentro de un círculo */
+.miembros {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;           /* las tarjetas bajan a otra línea si no caben */
+  justify-content: center;   /* y las que sobran quedan centradas */
+  gap: 1rem;
+}
+
+.miembros li {
+  flex: 0 1 13rem;           /* cada tarjeta mide unos 13rem */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.2rem;
+}
+
+.avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.6rem;
+  height: 3.6rem;
+  margin-bottom: 0.4rem;
+  border-radius: 50%;
+  background: var(--navy);
+  color: #fff;
+  font-weight: 800;
+  font-size: 1.1rem;
+}
+
+html.hc .avatar,
+html.hc .num {
+  border: 2px solid #fff;
+}
+
+/* Mensaje que reemplaza al contenido cuando se cierra la sesión */
+.cerrada {
+  text-align: center;
+}
+
+.hora {
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+/* Rejilla: en celular, una columna (los elementos se apilan) */
+.grid {
+  display: grid;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+label {
+  display: block;
+  font-weight: 700;
+  margin: 0.7rem 0 0.2rem;
+}
+
+label.chk {
+  display: flex;
+  gap: 0.6rem;
+  align-items: flex-start;
+  font-weight: 400;
+}
+
+input[type=checkbox] {
+  width: 1.4rem;
+  height: 1.4rem;
+  flex: none;
+}
+
+/* Campos de texto: ocupan todo el ancho y miden al menos 44 px de alto */
+input:not([type=checkbox]):not([type=range]),
+select,
+textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.5rem;
+  border: 2px solid var(--bd);
+  border-radius: 0.5rem;
+  font: inherit;
+  background: var(--card);
+  color: var(--tx);
+}
+
+input[type=range] {
+  width: 100%;
+  min-height: 44px;
+}
+
+/* Un campo con error (lo marca JavaScript con aria-invalid) lleva borde terracota */
+[aria-invalid=true] {
+  border-color: var(--terra) !important;
+}
+
+.err {
+  color: var(--terra);
+  font-weight: 700;
+  min-height: 1.2em;
+  margin: 0.2rem 0 0;
+}
+
+/* Botones: de relleno (principal), de borde (.s) y de peligro (.danger) */
+.btn {
+  display: inline-flex;
+  gap: 0.4rem;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0.5rem 1.3rem;
+  margin: 0.5rem 0.4rem 0.2rem 0;
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background: var(--blue);
+  color: var(--on);
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.btn.s {
+  background: transparent;
+  color: var(--blue);
+  border-color: var(--blue);
+}
+
+.btn.danger {
+  background: var(--terra);
+  color: var(--on);
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* Al pasar el cursor (":enabled" evita que reaccione un botón deshabilitado) */
+.btn:enabled:hover {
+  background: var(--blue-h);
+}
+
+.btn.s:enabled:hover {
+  background: var(--hov);
+  text-decoration: underline;
+}
+
+.btn.danger:enabled:hover {
+  background: var(--terra-h);
+}
+
+.top nav a:hover {
+  text-decoration: underline;
+}
+
+.hero .btn:hover {
+  background: #FFD24D;
+}
+
+.demo .btn:hover {
+  background: #2A3A6E;
+}
+
+html.hc .hero .btn:hover,
+html.hc .demo .btn:hover {
+  background: #ddd;
+}
+
+
+/* ---------- 6. ETIQUETAS, LISTAS, TABLAS Y PIE ---------- */
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--cb);
+  margin: 1rem 0;
+}
+
+.lista {
+  padding-left: 0;
+  list-style: none;
+  margin: 0.6rem 0;
+}
+
+.lista li {
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--cb);
+}
+
+/* Etiquetas de estado: cada una lleva texto, no solo color */
+.tag {
+  padding: 0.1rem 0.6rem;
+  border-radius: 1rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #fff;
+  white-space: nowrap;
+}
+
+.tag.pendiente {
+  background: var(--amber);
+  color: #121C3B;
+}
+
+.tag.resuelta {
+  background: var(--green);
+}
+
+.tag.reportada {
+  background: var(--terra);
+}
+
+.tag.am {
+  background: var(--navy);
+  color: #fff;
+}
+
+/* En alto contraste, las etiquetas son negras con borde blanco */
+html.hc .tag {
+  background: #000 !important;
+  color: #fff !important;
+  border: 2px solid #fff;
+}
+
+/* La tabla del analista se desliza de lado en pantallas angostas */
+.tab {
+  overflow-x: auto;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  min-width: 38rem;
+}
+
+caption {
+  text-align: left;
+  font-weight: 700;
+  padding-bottom: 0.5rem;
+}
+
+th,
+td {
+  padding: 0.5rem;
+  border-bottom: 1px solid var(--cb);
+  text-align: left;
+  vertical-align: top;
+}
+
+/* Casos de adultos mayores: borde ámbar a la izquierda (además de la etiqueta de texto) */
+tr.am td:first-child {
+  border-left: 4px solid var(--amber);
+}
+
+footer {
+  margin-top: 2rem;
+  padding: 2rem 1rem;
+  text-align: center;
+  background: var(--head);
+  color: var(--headtx);
+}
+
+footer p {
+  margin: 0.2rem 0;
+}
+
+.pie-marca {
+  font-size: 1.3rem;
+}
+
+.pie-marca img {
+  display: inline-block;
+  width: 2.2rem;
+  height: 2.2rem;
+  padding: 0.15rem;
+  background: #fff;
+  border-radius: 50%;
+  vertical-align: middle;
+}
+
+
+/* ---------- 7. PESTAÑAS POR ROL ---------- */
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  max-width: 72rem;
+  margin: 1rem auto 0;
+  padding: 0 1rem;
+}
+
+.tabs [role=tab] {
+  flex: 1 1 10rem; /* cada pestaña crece, pero mide al menos 10rem */
+  min-height: 48px;
+  border: 2px solid var(--blue);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--blue);
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.tabs [aria-selected=true] {
+  background: var(--blue);
+  color: var(--on);
+}
+
+.tabs [role=tab][aria-selected=false]:hover {
+  background: var(--hov);
+}
+
+
+/* ---------- 8. AVISO EMERGENTE Y PANTALLAS GRANDES ---------- */
+
+/* Aviso (toast): oculto con opacity 0; JavaScript le agrega la clase "on" para mostrarlo */
+#toast {
+  position: fixed;
+  left: 50%;
+  bottom: 1rem;
+  transform: translateX(-50%);
+  max-width: 92vw;
+  background: var(--head);
+  color: var(--headtx);
+  padding: 0.8rem 1.2rem;
+  border-radius: 0.6rem;
+  font-weight: 700;
+  opacity: 0;
+  pointer-events: none;
+}
+
+#toast.on {
+  opacity: 1;
+}
+
+/* Animación suave solo si la persona no pidió "reducir movimiento" en su dispositivo */
+@media (prefers-reduced-motion: no-preference) {
+  #toast {
+    transition: opacity 0.25s;
+  }
+}
+
+/* Tablet (desde 768 px): tarjetas en 2 columnas, título más grande, menú en la misma línea */
+@media (min-width: 48rem) {
+  /* La cabecera queda fija arriba al hacer scroll (en celular no, porque ocuparía mucho alto) */
+  .top {
+    position: sticky;
+  }
+
+  .a11y {
+    flex-basis: auto;
+    margin-left: auto; /* empuja los botones hacia la derecha */
+    justify-content: flex-end;
+  }
+
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .grid3,
+  .pasos {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  /* Rejilla con 3 tarjetas: la última ocupa las 2 columnas para no quedar sola */
+  .tres > :last-child {
+    grid-column: 1 / -1;
+  }
+
+  /* Portada en dos columnas: texto a la izquierda y búho a la derecha */
+  .hero {
+    padding: 3.5rem 1rem;
+  }
+
+  .hero-in {
+    grid-template-columns: 1.3fr 0.7fr;
+    gap: 2rem;
+    text-align: left;
+  }
+
+  .hero-tx {
+    order: 1;
+  }
+
+  .buho {
+    order: 2;
+    width: 14rem;
+    height: 14rem;
+  }
+
+  .hero p {
+    margin-left: 0;
+  }
+
+  .hero h1 {
+    font-size: 2.8rem;
+  }
+
+  .top nav {
+    overflow: visible;
+  }
+}
+
+/* Laptop (desde 1024 px): consejos en 4 columnas */
+@media (min-width: 64rem) {
+  #tips {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .tres {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .tres > :last-child {
+    grid-column: auto;
+  }
+}
+
+/* Pantalla muy ancha (desde 1440 px): la cabecera cabe en una sola línea */
+@media (min-width: 90rem) {
+  .top {
+    flex-wrap: nowrap;
+  }
+
+  .a11y {
+    margin-left: 1rem;
+    order: 3;
+  }
+
+  .top nav {
+    flex-basis: auto;
+    margin-left: auto;
+  }
+}

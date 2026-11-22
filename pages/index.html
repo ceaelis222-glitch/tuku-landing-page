@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TUKU: acompañamiento contra el fraude financiero</title>
+<meta name="description" content="Alertas tempranas y acompañamiento familiar sin invadir la privacidad de los adultos mayores.">
+<meta name="theme-color" content="#121C3B">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_PE">
+<meta property="og:title" content="TUKU: detección temprana de fraude para adultos mayores">
+<meta property="og:description" content="Alertas a tiempo y acompañamiento familiar sin quitarle autonomía a nadie. Prototipo académico UPC.">
+<link rel="icon" type="image/png" href="../assets/images/favicon.png">
+<link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<aside class="demo" aria-label="Aviso de modo demostración">Modo demostración: los datos son de ejemplo. <button class="btn" id="reset" type="button">Reiniciar demo</button></aside>
+<header class="top">
+  <strong class="logo"><img src="../assets/images/buho.png" alt="" width="32" height="32"> TUKU</strong>
+  <div class="a11y" role="group" aria-label="Accesibilidad">
+    <button class="btn s" id="bBig" type="button" aria-pressed="false" data-hu="045">Texto grande</button>
+    <button class="btn s" id="bHc" type="button" aria-pressed="false" data-hu="045">Alto contraste</button>
+    <button class="btn s" id="bSes" type="button" data-hu="006">Cerrar sesión</button>
+  </div>
+  <nav aria-label="Principal"><ul>
+    <li><a href="#registro">Registro</a></li><li><a href="#panel">Mi panel</a></li><li><a href="#familia">Mi familia</a></li>
+    <li><a href="#config">Configuración</a></li><li><a href="#verificar">¿Es real?</a></li><li><a href="#aprender">Aprender</a></li><li><a href="#analista">Analista</a></li>
+  </ul></nav>
+</header>
+
+<main id="main">
+<section class="hero">
+  <div class="hero-in">
+    <img class="buho" src="../assets/images/buho.png" alt="Búho TUKU, la mascota" width="512" height="512">
+    <div class="hero-tx">
+      <h1>Protege a quien quieres sin quitarle su <span class="dest">autonomía</span></h1>
+      <p>TUKU avisa a tiempo cuando algo no cuadra en una cuenta y acompaña a la familia sin invadir la privacidad.</p>
+      <a class="btn" href="#panel">Probar una alerta</a>
+    </div>
+  </div>
+</section>
+
+<section class="porque" id="porque" aria-labelledby="tp">
+  <h2 id="tp">Por qué existe TUKU</h2>
+  <div class="grid3">
+    <div class="card dato"><p class="cifra">18 %</p><p>de las personas mayores peruanas encuestadas perdió entre S/ 3 801 y S/ 38 000 por una estafa.</p></div>
+    <div class="card dato"><p class="cifra">21 %</p><p>de las víctimas no recibió ayuda de su banco, de su familia ni de la policía.</p></div>
+    <div class="card dato"><p class="cifra">22 %</p><p>sintió vergüenza después del engaño, y la vergüenza retrasa pedir ayuda.</p></div>
+  </div>
+  <p class="fuente">Fuente: estudio de Feedzai (2024) con 508 víctimas de fraude de edad avanzada en Perú y Brasil.</p>
+  <h3 class="sub">Lo que escuchamos en nuestras entrevistas</h3>
+  <ul class="hallazgos">
+    <li><b>Analistas de fraude:</b> el dinero puede salir en minutos, pero la investigación tarda días.</li>
+    <li><b>Adultos mayores:</b> algunos ocultan un intento de engaño por temor a que su familia crea que ya no pueden manejarse solos.</li>
+    <li><b>Familiares:</b> quieren enterarse a tiempo, pero no quieren recibir avisos de cada gasto cotidiano.</li>
+  </ul>
+</section>
+
+<section class="como" id="como" aria-labelledby="tcom">
+  <h2 id="tcom">Cómo funciona</h2>
+  <ol class="pasos">
+    <li class="card"><span class="num" aria-hidden="true">1</span><h3>Recibes el aviso</h3><p>Si una operación parece rara, TUKU te lo dice con palabras simples y te pregunta: ¿fuiste tú?</p></li>
+    <li class="card"><span class="num" aria-hidden="true">2</span><h3>Respondes con un toque</h3><p>«Sí, fui yo» o «No fui yo». Tú decides, sin llamadas ni trámites largos.</p></li>
+    <li class="card"><span class="num" aria-hidden="true">3</span><h3>Tu familia acompaña</h3><p>Si no fuiste tú, la persona de confianza que elegiste se entera y puede llamarte, sin ver tus gastos.</p></li>
+  </ol>
+</section>
+
+<section id="cerrada" class="cerrada" aria-labelledby="tc" hidden>
+  <h2 id="tc">Sesión cerrada</h2>
+  <p>Cerraste sesión para proteger tu información. Cuando quieras, vuelve a entrar.</p>
+  <button class="btn" id="bVolver" type="button">Volver a entrar</button>
+</section>
+<div id="app">
+<div class="tabs" role="tablist" aria-label="Elige tu rol">
+  <button type="button" role="tab" id="tab-am" aria-controls="p-am" aria-selected="true">Soy adulto mayor</button>
+  <button type="button" role="tab" id="tab-fa" aria-controls="p-fa" aria-selected="false" tabindex="-1">Soy familiar</button>
+  <button type="button" role="tab" id="tab-an" aria-controls="p-an" aria-selected="false" tabindex="-1">Soy analista</button>
+</div>
+<div role="tabpanel" id="p-am" aria-labelledby="tab-am">
+<section id="registro" aria-labelledby="t1"><h2 id="t1">Registro y consentimiento</h2>
+<div class="grid tres">
+  <form id="fReg" class="card" novalidate data-hu="001">
+    <h3>Crear mi cuenta</h3>
+    <label for="nom">Nombre completo</label><input id="nom" autocomplete="name"><p class="err" id="e-nom"></p>
+    <label for="cel">Celular</label><input id="cel" type="tel" inputmode="numeric" autocomplete="tel" placeholder="9XXXXXXXX"><p class="err" id="e-cel"></p>
+    <label for="cor">Correo electrónico</label><input id="cor" type="email" autocomplete="email"><p class="err" id="e-cor"></p>
+    <button class="btn" type="submit">Registrarme</button><p id="okReg" role="status"></p>
+  </form>
+  <form id="fVer" class="card" novalidate data-hu="002">
+    <h3>Verificar mi identidad</h3>
+    <label for="dni">DNI (8 dígitos)</label><input id="dni" inputmode="numeric" maxlength="8" autocomplete="off"><p class="err" id="e-dni"></p>
+    <button class="btn s" id="bCod" type="button">Enviar código</button><p id="codMsg" role="status"></p>
+    <label for="cod">Código de verificación (4 dígitos)</label><input id="cod" inputmode="numeric" maxlength="4" autocomplete="off"><p class="err" id="e-cod"></p>
+    <button class="btn" type="submit">Verificar</button>
+    <button class="btn s" id="bAyuda" type="button">Necesito ayuda</button>
+    <p id="okVer" role="status"></p><p id="ayuda" role="status"></p>
+  </form>
+  <div class="card" data-hu="003">
+    <h3>Invitar a un familiar de confianza</h3>
+    <label for="fam">Nombre del familiar</label><input id="fam">
+    <button class="btn" id="bInv" type="button">Generar invitación</button><p id="inv" role="status"></p>
+    <hr>
+    <label class="chk" data-hu="004"><input type="checkbox" id="rol"> Entiendo que, como acompañante, recibiré alertas pero no controlaré la cuenta.</label>
+    <button class="btn" id="bRol" type="button" disabled>Aceptar rol</button>
+    <hr>
+    <p data-hu="019">Compartir mis movimientos con el banco (simulado)</p>
+    <button class="btn s" id="bCons" type="button" aria-pressed="false">Autorizar</button>
+  </div>
+</div></section>
+
+<section id="panel" aria-labelledby="t2"><h2 id="t2">Mi panel</h2>
+<div class="grid">
+  <article class="card alerta" id="alerta" data-hu="007">
+    <h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 21h20L12 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 10v5M12 18v.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> Movimiento inusual</h3>
+    <p id="aTxt"></p>
+    <div class="row">
+      <button class="btn" id="bSi" type="button" data-hu="008">Sí, fui yo</button>
+      <button class="btn danger" id="bNo" type="button" data-hu="009">No fui yo</button>
+      <button class="btn s" type="button" data-leer="aTxt" data-hu="046"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> Escuchar</button>
+    </div>
+    <p id="aEst" role="status"></p>
+  </article>
+  <div class="card" data-hu="010">
+    <h3>Historial</h3>
+    <label for="fil">Mostrar</label>
+    <select id="fil"><option value="todas">Todas</option><option value="pendiente">Pendientes</option><option value="resuelta">Resueltas</option><option value="reportada">Reportadas</option></select>
+    <ul class="lista" id="hist"></ul>
+  </div>
+</div></section>
+
+<section id="config" aria-labelledby="t4"><h2 id="t4">Configuración y privacidad</h2>
+<div class="grid">
+  <div class="card" data-hu="013">
+    <h3>Familiares que reciben alertas (máx. 2)</h3><ul class="lista" id="lFam"></ul>
+    <label for="nFam">Agregar familiar</label><input id="nFam">
+    <button class="btn s" id="bAdd" type="button">Agregar</button><p class="err" id="eFam" role="alert"></p>
+  </div>
+  <div class="card" data-hu="015">
+    <h3>Umbral de alerta</h3>
+    <label for="umb">Avisar desde S/ <output id="oUmb" for="umb"></output></label>
+    <input type="range" id="umb" min="100" max="3000" step="50"><p id="exUmb"></p>
+  </div>
+  <div class="card" data-hu="017">
+    <h3>Qué ve mi familiar</h3>
+    <label for="vis">Nivel de visibilidad</label>
+    <select id="vis"><option value="1">Solo alertas críticas</option><option value="2">Alertas y resumen semanal</option></select>
+  </div>
+  <div class="card">
+    <h3>Pausar el acompañamiento</h3>
+    <label for="pau">Duración</label>
+    <select id="pau"><option value="0">Sin pausa</option><option value="24">24 horas</option><option value="72">72 horas</option></select>
+    <p id="ePau" role="status"></p>
+  </div>
+</div></section>
+
+<section id="verificar" aria-labelledby="t5"><h2 id="t5">¿Es real?</h2>
+<div class="grid">
+  <div class="card" data-hu="029">
+    <h3>Revisa un mensaje</h3>
+    <label for="txt">Pega el mensaje que recibiste</label><textarea id="txt" rows="4"></textarea>
+    <button class="btn" id="bAn" type="button">Analizar mensaje</button><div id="res" role="status" data-hu="030"></div>
+  </div>
+  <form class="card" id="fRep" novalidate data-hu="032">
+    <h3>Reportar un intento de fraude</h3>
+    <label for="tip">Tipo de intento</label>
+    <select id="tip"><option value="">Elige una opción</option><option>Llamada</option><option>Mensaje de texto</option><option>WhatsApp</option><option>Presencial</option></select><p class="err" id="e-tip"></p>
+    <label for="des">¿Qué pasó?</label><textarea id="des" rows="3"></textarea><p class="err" id="e-des"></p>
+    <button class="btn" type="submit">Enviar reporte</button><p id="okRep" role="status"></p>
+  </form>
+</div></section>
+
+<section id="aprender" aria-labelledby="t6"><h2 id="t6">Aprender</h2>
+<div class="grid" id="tips"></div>
+</section>
+
+</div>
+<div role="tabpanel" id="p-fa" aria-labelledby="tab-fa">
+<section id="familia" aria-labelledby="t3"><h2 id="t3">Mi familia</h2>
+<div class="grid">
+  <div class="card" data-hu="011">
+    <h3>Avisos de riesgo</h3>
+    <ul class="lista" id="lAvisos"></ul>
+  </div>
+  <div class="card" data-hu="012">
+    <h3>Estado de mi familiar</h3><p id="resumen"></p>
+    <a class="btn" href="tel:+51999999999" data-hu="021"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z" fill="currentColor"/></svg> Llamar ahora</a>
+  </div>
+  <div class="card" data-hu="022">
+    <h3>Mi seguimiento</h3>
+    <label class="chk"><input type="checkbox" id="seg"> Estoy dando seguimiento</label>
+    <label for="nota">Nota</label><textarea id="nota" rows="2"></textarea>
+    <button class="btn" id="bNota" type="button">Guardar nota</button>
+  </div>
+  <div class="card" data-hu="023">
+    <h3>Cómo hablarlo</h3>
+    <label for="plan">Mensaje sugerido</label><select id="plan"></select>
+    <label for="msg">Puedes editarlo</label><textarea id="msg" rows="3"></textarea>
+    <button class="btn s" id="bCopia" type="button">Copiar mensaje</button>
+  </div>
+  <div class="card" data-hu="024">
+    <h3>Emergencia</h3><p>Pide autorización formal para actuar en nombre del titular.</p>
+    <button class="btn danger" id="bEmer" type="button">Solicitar autorización</button><p id="emer" role="status"></p>
+    <button class="btn s" id="bSalir" type="button" data-hu="028">Salir del rol de acompañante</button>
+  </div>
+  <div class="card"><h3>Para familiares: cómo conversar</h3><ul class="lista" id="tipsF"></ul></div>
+</div></section>
+
+</div>
+<div role="tabpanel" id="p-an" aria-labelledby="tab-an">
+<section id="analista" aria-labelledby="t7"><h2 id="t7">Vista del analista</h2>
+<div class="card" data-hu="039">
+  <div class="tab"><table>
+    <caption>Casos ordenados por riesgo y tiempo sin atender</caption>
+    <thead><tr><th scope="col">Caso</th><th scope="col">Riesgo</th><th scope="col">Sin atender</th><th scope="col">Estado</th><th scope="col">Acciones</th></tr></thead>
+    <tbody id="cola"></tbody>
+  </table></div>
+  <label for="cau">Causa para marcar un falso positivo</label>
+  <select id="cau" data-hu="042"><option value="">Elige una causa</option><option>Compra habitual del cliente</option><option>Viaje avisado</option><option>Monto esperado</option></select>
+</div></section>
+</div>
+</div>
+
+<section class="faq" id="faq" aria-labelledby="tfaq">
+  <h2 id="tfaq">Preguntas frecuentes</h2>
+  <details>
+    <summary>¿Mi familiar puede ver todos mis gastos?</summary>
+    <p>No. Tú eliges qué ve: por defecto solo las alertas críticas, sin montos ni destinos. Puedes cambiarlo en «Configuración» cuando quieras.</p>
+  </details>
+  <details>
+    <summary>¿TUKU mueve o bloquea mi dinero?</summary>
+    <p>No. TUKU avisa y acompaña. Cualquier bloqueo lo hace tu banco, a partir de lo que tú confirmes.</p>
+  </details>
+  <details>
+    <summary>¿Puedo pausar el acompañamiento?</summary>
+    <p>Sí, por 24 o 72 horas, y retirarlo del todo cuando quieras. Tu familiar recibe un aviso del cambio.</p>
+  </details>
+  <details>
+    <summary>¿Qué hago si no fui yo?</summary>
+    <p>Toca «No fui yo» y llama al número oficial de tu banco. No compartas códigos ni claves con nadie.</p>
+  </details>
+  <details>
+    <summary>¿Esta página es un servicio real?</summary>
+    <p>No, es un prototipo académico. Los datos, los códigos y los avisos son de ejemplo.</p>
+  </details>
+</section>
+
+<section class="equipo" id="equipo" aria-labelledby="teq">
+  <h2 id="teq">Equipo G5</h2>
+  <ul class="miembros">
+    <li class="card"><span class="avatar" aria-hidden="true">ES</span><b>Elisban Bacilio Sierra Quispe</b><span>UX Researcher</span></li>
+    <li class="card"><span class="avatar" aria-hidden="true">JS</span><b>Jhordin Alexis Sebastián Saravia</b><span>Arquitecto de Información y Backend</span></li>
+    <li class="card"><span class="avatar" aria-hidden="true">JG</span><b>José Sebastián León Guillen Rodríguez</b><span>UI/UX Designer</span></li>
+    <li class="card"><span class="avatar" aria-hidden="true">LQ</span><b>Leonardo Fabrizzio Quispe Sosa</b><span>Team Leader y Frontend Developer</span></li>
+    <li class="card"><span class="avatar" aria-hidden="true">RR</span><b>Rut Arianna Rodríguez Ordóñez</b><span>QA y Accesibilidad</span></li>
+  </ul>
+</section>
+</main>
+
+<footer>
+  <p class="pie-marca"><img src="../assets/images/buho.png" alt="" width="32" height="32"> <strong>TUKU</strong></p>
+  <p>Prototipo académico · HCI for UX Design (1ASI0784) · UPC · 2026-20 · Equipo G5</p>
+  <p>Los datos y avisos de esta página son simulados.</p>
+</footer>
+<div id="toast" data-hu="020" role="status" aria-live="polite"></div>
+<script src="../js/data.js"></script>
+<script src="../js/main.js"></script>
+</body>
+</html>

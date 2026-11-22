@@ -1,0 +1,4 @@
+# Archivos temporales del sistema y editores
+.DS_Store
+Thumbs.db
+*.log
