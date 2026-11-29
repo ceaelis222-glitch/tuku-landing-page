@@ -1,5 +1,6 @@
-# TUKU — landing multipágina (versión de prueba)
+# TUKU — landing multipágina
 
+**Sitio desplegado (GitHub Pages):** https://ceaelis222-glitch.github.io/tuku-landing-page/
 Prototipo académico (HCI for UX Design). HTML, CSS y JavaScript puros; sin librerías.
 
 ## Páginas (carpeta `pages/`)
