@@ -1,21 +1,23 @@
-# TUKU: landing page (HCI for UX Design, 2026-20, Equipo G5)
+# TUKU — landing multipágina (versión de prueba)
 
-Landing responsive en HTML, CSS y JavaScript. Es una demo: los datos bancarios y los avisos son simulados.
+Prototipo académico (HCI for UX Design). HTML, CSS y JavaScript puros; sin librerías.
 
-## Cómo abrirla
-- Abrir `index.html` (redirige a `pages/index.html`).
-- Publicada con GitHub Pages desde la rama `main`, carpeta raíz.
+## Páginas (carpeta `pages/`)
+| Página | Para quién | Contenido |
+|---|---|---|
+| index.html | todos | portada, "lo que TUKU nunca hace", elegir rol |
+| mi-panel.html | adulto mayor | alerta pendiente, pasos tras reportar, historial |
+| verificar.html | adulto mayor | revisar un mensaje (con ejemplos) y reportar fraude |
+| aprender.html | adulto mayor y familiar | consejos (se pueden imprimir) |
+| configuracion.html | adulto mayor | familiares, monto, qué ve la familia (vista previa), pausa |
+| registro.html | adulto mayor | cuenta, invitación y consentimiento |
+| familia.html | familiar | rol, estado, seguimiento, mensajes, emergencia |
+| analista.html | analista | cola de casos |
 
-## Estructura
-- `pages/index.html`: la página.
-- `css/styles.css`: estilos (mobile-first, variables, Grid y Flexbox, modos de accesibilidad).
-- `js/data.js`: datos de ejemplo. `js/main.js`: interacciones.
-- `assets/images/` (búho e ícono), `assets/fonts/` (tipografía Nunito, licencia libre).
+## JavaScript (carpeta `js/`)
+- `data.js`: datos de ejemplo.
+- `comun.js`: lo que usan todas las páginas (estado guardado, avisos, confirmaciones, accesibilidad, voz, menú, modo prueba).
+- Un archivo por página: `panel.js`, `verificar.js`, `aprender.js`, `configuracion.js`, `registro.js`, `familia.js`, `analista.js`, `inicio.js`.
 
-## Trazabilidad
-Cada componente lleva `data-hu="NNN"` con la historia de usuario que atiende.
-Las 30 HU core: 001, 002, 003, 004, 006, 007, 008, 009, 010, 011, 012, 013, 015, 017, 019, 020, 021, 022, 023, 024, 028, 029, 030, 032, 039, 040, 041, 042, 045, 046.
-
-## Notas
-- Reiniciar la demo: botón «Reiniciar demo» en la parte superior.
-- La sección «Por qué existe TUKU» usa datos del estudio de Feedzai (2024) y hallazgos de las entrevistas del TB1.
+El estado se guarda en `localStorage` y se comparte entre páginas. El menú muestra solo las páginas del rol elegido.
+Modo prueba: agregar `?prueba` a la dirección (el cronómetro sigue contando al cambiar de página).

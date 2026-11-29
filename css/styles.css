@@ -1,177 +1,222 @@
-/* ============================================================================
-   TUKU - Estilos de la landing (styles.css)
-
-   Idea general: "mobile-first". Los estilos base son para celular (una columna);
-   al final del archivo, las reglas @media agregan columnas cuando la pantalla es más ancha.
-
-   Orden del archivo:
-     1. Colores y variables         5. Formularios y botones
-     2. Modos de accesibilidad      6. Etiquetas, tablas y pie
-     3. Base de la página           7. Pestañas
-     4. Cabecera y portada          8. Aviso emergente y pantallas grandes
-   Los colores de texto sobre fondo azul o terracota fueron revisados con contraste AA (4,5:1).
-   Sobre el ámbar siempre se usa texto azul marino.
-   ============================================================================ */
-
-
-/* ---------- 0. TIPOGRAFÍA ----------
-   Nunito (licencia libre). Los archivos están en assets/fonts, así que no se necesita internet.
-   Si el archivo no carga, el navegador usa Arial. */
-@font-face {
-  font-family: "Nunito";
-  src: url("../assets/fonts/nunito-latin-400-normal.woff2") format("woff2");
-  font-weight: 400;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Nunito";
-  src: url("../assets/fonts/nunito-latin-700-normal.woff2") format("woff2");
-  font-weight: 700;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Nunito";
-  src: url("../assets/fonts/nunito-latin-800-normal.woff2") format("woff2");
-  font-weight: 800;
-  font-display: swap;
-}
-
-
-/* ---------- 1. COLORES Y VARIABLES ----------
-   Se definen una sola vez. Si cambia una variable, cambia en toda la página. */
 :root {
-  --navy: #121C3B;     /* azul marino: cabecera, portada y texto principal */
-  --blue: #1D4ED8;     /* azul: botones principales */
-  --amber: #FFB800;    /* ámbar: avisos (solo con texto marino) */
-  --terra: #A8402C;    /* terracota: alertas y errores */
-  --green: #2E7D4F;    /* verde: estado "resuelta" */
+  --navy: #121C3B;
+  --blue: #1D4ED8;
+  --amber: #FFB800;
+  --terra: #A8402C;
+  --green: #2E7D4F;
 
-  --bg: #FAF6EF;       /* fondo de la página (crema cálido) */
-  --card: #FFFFFF;     /* fondo de tarjetas y campos */
-  --tx: #121C3B;       /* color del texto */
-  --bd: #6B7685;       /* borde de los campos */
-  --cb: #E6DDCB;       /* borde de tarjetas y líneas suaves */
-  --sombra: 0 2px 10px rgba(18, 28, 59, 0.08); /* sombra suave de las tarjetas */
-  --alerta-bg: #FFF4F0; /* fondo de la tarjeta de alerta */
-  --on: #FFFFFF;       /* texto sobre botones azules o terracota */
-  --head: #121C3B;     /* fondo de la cabecera */
-  --headtx: #FFFFFF;   /* texto de la cabecera */
+  --bg: #F2F5F6;
+  --card: #FFFFFF;
+  --tx: #121C3B;
+  /* Texto secundario: 7.5:1 sobre blanco, 6.9:1 sobre el fondo. */
+  --muted: #4A5568;
+  --bd: #6B7685;
+  /* Borde de tarjeta: 3.1:1 sobre el fondo, para distinguir los bloques. */
+  --cb: #828C9A;
+  /* Separadores internos (decorativos). */
+  --line: #D5DCE3;
+  --cream: #FFF4D6;
+  --terra-tint: #FBEAE6;
+  --green-tint: #E6F4EC;
+  --shadow: 0 1px 2px rgb(18 28 59 / 0.06), 0 4px 14px rgb(18 28 59 / 0.06);
 
-  --hov: #E6EDFC;      /* fondo al pasar el cursor por un botón de borde */
-  --blue-h: #1A43B8;   /* azul al pasar el cursor */
-  --terra-h: #8C3322;  /* terracota al pasar el cursor */
+  /* Escala tipográfica (base 18 px). */
+  --fs-sm: 0.889rem;
+  --fs-h3: 1.25rem;
+  --fs-h2: 1.6rem;
+  --fs-h1: 2rem;
+  --fs-h1-lg: 2.6rem;
+
+  --on: #FFFFFF;
+  --head: #FFFFFF;
+  --headtx: #121C3B;
+
+  --hov: #E6EDFC;
+  --blue-h: #1A43B8;
+  --terra-h: #8C3322;
+
+  --flecha: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23121C3B' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
 }
 
+@font-face {
+  font-family: "Atkinson Hyperlegible Next";
+  src: url("../assets/fonts/atkinson-hyperlegible-next-latin.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
 
-/* ---------- 2. MODOS DE ACCESIBILIDAD ----------
-   JavaScript agrega la clase "big" o "hc" a <html>.
-   Como todo usa rem y variables, basta con cambiar estas pocas líneas. */
-
-/* Texto grande: 1rem pasa de 16 px a 20 px y todo crece en proporción. */
+/* 112.5 % = 18 px con la configuración por defecto del navegador; en %
+   para respetar el tamaño que la persona haya elegido. */
 html {
-  font-size: 100%;
-  scroll-padding-top: 7rem; /* deja espacio para la cabecera fija al saltar a una sección */
+  font-size: 112.5%;
 }
 
 html.big {
-  font-size: 125%;
+  font-size: 137.5%;
 }
 
-/* Alto contraste: fondo negro, texto blanco y colores claros. */
+html.xl {
+  font-size: 162.5%;
+}
+
 html.hc {
   --bg: #000;
   --card: #000;
   --tx: #fff;
+  --muted: #fff;
   --bd: #fff;
   --cb: #fff;
+  --line: #fff;
   --blue: #8DB8FF;
   --terra: #FF9A85;
   --green: #8BE5AA;
+  --terra-tint: #000;
+  --green-tint: #000;
+  --shadow: none;
   --on: #000;
   --head: #fff;
   --headtx: #000;
   --hov: #222;
   --blue-h: #B5D2FF;
   --terra-h: #FFC2B5;
-  --sombra: none;
-  --alerta-bg: #000;
+  --flecha: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
 }
 
-
-/* ---------- 3. BASE DE LA PÁGINA ---------- */
-
 * {
-  box-sizing: border-box; /* el ancho incluye el relleno y el borde: más fácil de calcular */
+  box-sizing: border-box;
 }
 
 [hidden] {
-  display: none !important; /* el atributo hidden siempre oculta */
+  display: none !important;
 }
 
 img {
-  max-width: 100%; /* las imágenes nunca se salen de la pantalla */
+  max-width: 100%;
   height: auto;
   display: block;
 }
 
 body {
   margin: 0;
-  font: 1rem/1.6 Nunito, Arial, sans-serif;
+  font: 1rem/1.6 "Atkinson Hyperlegible Next", Arial, sans-serif;
   background: var(--bg);
   color: var(--tx);
 }
 
+/* ---------- Íconos (SVG de línea, heredan el color del texto) ---------- */
+
+.ico {
+  width: 1.25em;
+  height: 1.25em;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ---------- Tipografía y ritmo ---------- */
+
 section {
   max-width: 72rem;
   margin: 0 auto;
-  padding: 2rem 1rem;
+  padding: 2.5rem 1rem;
+}
+
+/* Separación visible entre secciones consecutivas. */
+section + section {
+  border-top: 1px solid var(--line);
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 700;
+  line-height: 1.25;
+  text-wrap: balance;
 }
 
 h2 {
-  font-size: 1.7rem;
-  margin: 0 0 1.2rem;
-  font-weight: 800;
+  font-size: var(--fs-h2);
+  margin: 0 0 0.5rem;
 }
 
-/* Barrita ámbar decorativa bajo cada título de sección */
-h2::after {
+/* Acento ámbar sobre cada título de sección. */
+section > h2::before,
+section > h1.tit::before {
   content: "";
   display: block;
   width: 3rem;
-  height: 4px;
-  margin-top: 0.4rem;
-  border-radius: 4px;
+  height: 0.3rem;
+  margin-bottom: 0.7rem;
+  border-radius: 0.2rem;
   background: var(--amber);
 }
 
-/* Íconos SVG: heredan el color del texto */
-.ico {
-  width: 1.1em;
-  height: 1.1em;
-  flex: none;
-  vertical-align: -0.2em;
+.intro {
+  color: var(--muted);
+  margin: 0 0 1.5rem;
 }
 
-h3 {
-  font-size: 1.15rem;
+h3,
+h2.h3 {
+  font-size: var(--fs-h3);
   margin: 0 0 0.6rem;
 }
 
-/* Foco visible: el contorno que ve quien navega con teclado. */
+/* Título de cada página: se ve como el de sección, pero es el h1 de la página. */
+h1.tit {
+  font-size: var(--fs-h2);
+  margin: 0 0 0.5rem;
+}
+
+/* Líneas de 65 caracteres como máximo para no perder el renglón. */
+p,
+li {
+  max-width: 65ch;
+  text-wrap: pretty;
+}
+
+a {
+  text-underline-offset: 0.15em;
+  text-decoration-thickness: from-font;
+}
+
+/* Cifras de ancho fijo: montos y tiempos alineados. */
+table,
+#hist,
+#exUmb,
+.monto {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Foco ---------- */
+
 :focus-visible {
   outline: 3px solid var(--blue);
   outline-offset: 2px;
 }
 
-.top :focus-visible,
-.demo :focus-visible,
 .hero :focus-visible {
-  outline-color: var(--amber); /* sobre fondos oscuros el contorno es ámbar */
+  outline-color: var(--amber);
 }
 
-/* Enlace "Saltar al contenido": invisible hasta que el teclado lo enfoca. */
+.demo :focus-visible {
+  outline-color: var(--navy);
+}
+
+html.hc .top :focus-visible,
+html.hc .demo :focus-visible {
+  outline-color: #000;
+}
+
+/* Que el aviso flotante no tape el elemento enfocado (WCAG 2.4.11). */
+:focus {
+  scroll-margin-bottom: 6rem;
+}
+
 .skip {
   position: absolute;
   left: -999px;
@@ -186,156 +231,207 @@ h3 {
   padding: 0.5rem;
 }
 
+/* ---------- Banda de demostración ---------- */
 
-/* ---------- 4. CABECERA Y PORTADA ---------- */
-
-/* Banda "Modo demostración" */
 .demo {
-  background: var(--amber);
-  color: #121C3B;
-  padding: 0.4rem 1rem;
+  background: var(--cream);
+  color: var(--navy);
+  border-bottom: 3px solid var(--amber);
+  padding: 0.3rem 1rem;
   text-align: center;
-  font-weight: 700;
 }
 
 .demo .btn {
-  background: #121C3B;
-  color: #fff;
-  min-height: 44px;
-  margin-left: 0.5rem;
+  background: transparent;
+  color: var(--navy);
+  border-color: var(--navy);
+  margin: 0.3rem 0 0.3rem 0.75rem;
 }
 
-/* Cabecera fija arriba (sticky) con logo, botones de accesibilidad y menú */
+.demo .btn:not(:disabled):hover {
+  background: var(--navy);
+  color: #fff;
+}
+
+html.hc .demo,
+html.hc .demo .btn {
+  background: #fff;
+  color: #000;
+  border-color: #000;
+}
+
+html.hc .demo .btn:not(:disabled):hover {
+  background: #000;
+  color: #fff;
+}
+
+/* ---------- Cabecera (blanca, para separarse del hero) ---------- */
+
+/* Dos filas: logo y accesibilidad arriba, menú debajo. No es fija, para no tapar contenido con zoom alto. */
 .top {
-  top: 0;
+  position: relative;
   z-index: 10;
   background: var(--head);
   color: var(--headtx);
+  border-bottom: 1px solid var(--line);
+  box-shadow: var(--shadow);
   padding: 0.5rem 1rem;
-  display: flex;        /* flexbox: pone los elementos en fila... */
-  flex-wrap: wrap;      /* ...y los baja a otra línea si no caben */
+  display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 0.5rem 1rem;
 }
 
-.top .btn.s {
-  color: var(--headtx);
-  border-color: var(--headtx);
-  white-space: nowrap; /* el texto del botón no se parte en dos líneas */
+html.hc .top {
+  border-bottom: 2px solid #000;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+.logo img {
+  width: 2.4rem;
+  height: 2.4rem;
+}
+
+.a11y {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-left: auto;
+  align-items: center;
+}
+
+.a11y .btn {
   margin: 0;
-  padding: 0.4rem 0.7rem;
-  font-size: 0.95rem;
 }
 
-/* Botón activo (Texto grande / Alto contraste): fondo ámbar */
+/* Activado: relleno azul marino y ✓ visible (el estado ya lo anuncia aria-pressed). */
 .top .btn.s[aria-pressed=true] {
-  background: var(--amber);
-  color: #121C3B;
-  border-color: var(--amber);
+  background: var(--navy);
+  color: #fff;
+  border-color: var(--navy);
 }
 
-/* En alto contraste la cabecera es blanca: el botón activo pasa a negro con texto blanco */
-html.hc .top .btn.s[aria-pressed=true] {
+.top .btn.s[aria-pressed=true]::before {
+  content: "✓" / "";
+}
+
+.top .btn.s[aria-pressed=true]:not(:disabled):hover {
+  background: #2A3A6E;
+  color: #fff;
+}
+
+html.hc .top .btn.s {
+  color: #000;
+  border-color: #000;
+}
+
+html.hc .top .btn.s:not(:disabled):hover,
+html.hc .top .btn.s[aria-pressed=true],
+html.hc .top .btn.s[aria-pressed=true]:not(:disabled):hover {
   background: #000;
   color: #fff;
   border-color: #000;
 }
 
-.logo {
-  font-size: 1.4rem;
-  font-weight: 800;
-}
-
-/* Búho pequeño del logo: círculo blanco para que se vea sobre la cabecera oscura */
-.logo img {
-  display: inline-block;
-  width: 2.2rem;
-  height: 2.2rem;
-  padding: 0.15rem;
-  background: #fff;
-  border-radius: 50%;
-  vertical-align: middle;
-}
-
-.a11y {
-  display: flex;
-  flex-wrap: wrap;   /* si los 3 botones no caben en una línea, bajan a la siguiente */
-  flex-basis: 100%;  /* en celular los botones ocupan su propia línea, debajo del logo */
-  gap: 0.5rem;
-}
-
-/* Menú: en celular ocupa toda la línea y se desliza de lado si no cabe */
 .top nav {
   flex-basis: 100%;
-  overflow-x: auto;
 }
 
+/* El menú pasa a varias líneas en lugar de esconderse en un desplazamiento horizontal. */
 .top ul {
   display: flex;
-  gap: 1rem;
+  flex-wrap: wrap;
+  gap: 0.25rem;
   margin: 0;
   padding: 0;
   list-style: none;
+}
+
+/* Menú en forma de píldora; la sección visible se marca con aria-current. */
+.top nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0.4rem 1rem;
+  border: 2px solid transparent;
+  border-radius: 999px;
+  color: var(--headtx);
+  font-weight: 700;
+  text-decoration: none;
   white-space: nowrap;
 }
 
-.top nav a {
-  color: var(--headtx);
-  display: inline-block;
-  padding: 0.6rem 0.2rem;
-  min-height: 44px; /* tamaño mínimo cómodo para el dedo */
-  font-weight: 700;
+.top nav a:hover {
+  background: var(--hov);
 }
 
-/* Portada: en celular el búho va arriba y el texto debajo; en pantallas grandes, en dos columnas */
-.hero {
-  max-width: none;   /* la portada ocupa todo el ancho (las demás secciones se limitan a 72rem) */
-  background: var(--navy);
+.top nav a[aria-current] {
+  background: var(--blue);
   color: #fff;
-  padding: 2.5rem 1rem;
 }
 
-.hero-in {
-  max-width: 72rem;
-  margin: 0 auto;
-  display: grid;
-  gap: 1.2rem;
-  justify-items: center;
+.top nav a[aria-current]:hover {
+  background: var(--blue-h);
+}
+
+html.hc .top nav a:hover {
+  background: #fff;
+  border-color: #000;
+}
+
+html.hc .top nav a[aria-current],
+html.hc .top nav a[aria-current]:hover {
+  background: #000;
+  color: #fff;
+}
+
+/* ---------- Hero ---------- */
+
+.hero {
+  background: radial-gradient(circle at 50% 0%, #1F2C57, var(--navy) 70%);
+  color: #fff;
   text-align: center;
+  padding: 3rem 1rem 3.25rem;
 }
 
 .hero h1 {
-  font-size: 2rem;
+  font-size: var(--fs-h1);
   line-height: 1.15;
-  margin: 0 0 0.8rem;
-  font-weight: 800;
+  max-width: 22ch;
+  margin: 0 auto 0.8rem;
 }
 
 .hero p {
-  max-width: 46ch;
-  margin: 0 auto 1.2rem;
-  font-size: 1.1rem;
-}
-
-.dest {
-  color: var(--amber); /* palabra destacada del título */
+  max-width: 50ch;
+  margin: 0 auto 1.5rem;
 }
 
 .hero .btn {
   background: var(--amber);
-  color: #121C3B;
+  color: var(--navy);
+  padding-inline: 1.5rem;
+}
+
+.hero .btn:not(:disabled):hover {
+  background: #FFD24D;
 }
 
 .buho {
-  width: 10rem;
-  height: 10rem;
-  padding: 0.6rem;
-  background: #fff;      /* el búho es oscuro: va sobre un círculo blanco para que se vea en la portada */
+  width: 7rem;
+  height: 7rem;
+  margin: 0 auto 1rem;
+  padding: 0.4rem;
+  background: #fff;
   border-radius: 50%;
-  box-shadow: 0 0 0 6px rgba(255, 184, 0, 0.4);
 }
 
-/* En alto contraste, las zonas oscuras se pasan a negro/blanco puro */
 html.hc .hero {
   background: #000;
   border-bottom: 2px solid #fff;
@@ -346,193 +442,109 @@ html.hc .hero .btn {
   color: #000;
 }
 
-html.hc .demo,
-html.hc .demo .btn {
-  background: #fff;
-  color: #000;
-  border: 2px solid #000;
+html.hc .hero .btn:not(:disabled):hover {
+  background: #ddd;
 }
 
+/* ---------- Tarjetas ---------- */
 
-/* ---------- 5. FORMULARIOS Y BOTONES ---------- */
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+}
 
-/* Tarjetas */
+/* Con texto grande, ninguna tarjeta debe ensanchar la página (reflow, WCAG 1.4.10). */
+.grid > * {
+  min-width: 0;
+}
+
 .card {
   background: var(--card);
   border: 1px solid var(--cb);
-  border-radius: 1rem;
-  box-shadow: var(--sombra);
-  padding: 1.2rem;
+  border-radius: 0.9rem;
+  padding: 1.5rem;
+  box-shadow: var(--shadow);
 }
 
 html.hc .card {
-  border-width: 2px; /* en alto contraste el borde es más grueso */
-}
-
-/* La alerta es lo más importante del panel: borde grueso a la izquierda y fondo tenue */
-.card.alerta {
-  border-color: var(--terra);
-  border-left-width: 8px;
-  background: var(--alerta-bg);
-}
-
-/* Sección "Por qué existe TUKU" */
-.grid3 {
-  display: grid;
-  gap: 1rem;
-  margin-bottom: 0.8rem;
-}
-
-.dato p {
-  margin: 0;
-}
-
-.cifra {
-  font-size: 2.6rem;
-  font-weight: 800;
-  line-height: 1.1;
-  color: var(--terra);
-}
-
-.fuente {
-  margin: 0 0 1rem;
-  font-size: 0.95rem;
-}
-
-.sub {
-  margin-top: 1.2rem;
-}
-
-.hallazgos {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  display: grid;
-  gap: 0.6rem;
-}
-
-.hallazgos li {
-  padding: 0.6rem 1rem;
-  border-left: 5px solid var(--amber);
-  background: var(--card);
-  border-radius: 0 0.6rem 0.6rem 0;
-}
-
-/* Sección "Cómo funciona": 3 pasos numerados */
-.pasos {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  display: grid;
-  gap: 1rem;
-}
-
-.num {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 2.4rem;
-  height: 2.4rem;
-  margin-bottom: 0.5rem;
-  border-radius: 50%;
-  background: var(--blue);
-  color: var(--on);
-  font-weight: 800;
-}
-
-.pasos p {
-  margin: 0;
-}
-
-/* Preguntas frecuentes: <details> se abre y se cierra sin JavaScript */
-details {
-  margin-bottom: 0.6rem;
-  padding: 0.2rem 1rem;
-  background: var(--card);
-  border: 1px solid var(--cb);
-  border-radius: 0.8rem;
-}
-
-html.hc details {
   border-width: 2px;
 }
 
-summary {
-  min-height: 44px;
-  padding: 0.6rem 0;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-details p {
-  margin: 0 0 0.8rem;
-}
-
-/* Equipo: tarjetas con las iniciales dentro de un círculo */
-.miembros {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  display: flex;
-  flex-wrap: wrap;           /* las tarjetas bajan a otra línea si no caben */
-  justify-content: center;   /* y las que sobran quedan centradas */
-  gap: 1rem;
-}
-
-.miembros li {
-  flex: 0 1 13rem;           /* cada tarjeta mide unos 13rem */
+/* Consejos: misma altura por fila y el botón siempre al pie. */
+#tips .card {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  text-align: center;
-  gap: 0.2rem;
 }
 
-.avatar {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 3.6rem;
-  height: 3.6rem;
-  margin-bottom: 0.4rem;
-  border-radius: 50%;
-  background: var(--navy);
-  color: #fff;
-  font-weight: 800;
-  font-size: 1.1rem;
+#tips .card .btn {
+  margin-top: auto;
+  align-self: flex-start;
 }
 
-html.hc .avatar,
-html.hc .num {
-  border: 2px solid #fff;
-}
-
-/* Mensaje que reemplaza al contenido cuando se cierra la sesión */
-.cerrada {
-  text-align: center;
-}
-
-.hora {
-  font-size: 0.9rem;
-  font-weight: 700;
-}
-
-/* Rejilla: en celular, una columna (los elementos se apilan) */
-.grid {
-  display: grid;
-  gap: 1rem;
+#tips .card p {
   margin-bottom: 1rem;
 }
 
-.row {
-  display: flex;
-  flex-wrap: wrap;
+/* ---------- Alerta ---------- */
+
+.alerta {
+  border-top: 6px solid var(--terra);
 }
+
+.alerta-cab {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.5rem;
+}
+
+.alerta-cab .h3 {
+  margin: 0;
+}
+
+.alerta-ico {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  background: var(--terra-tint);
+  color: var(--terra);
+  flex: none;
+}
+
+.alerta-ico .ico {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.monto {
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.15;
+  margin: 0.25rem 0;
+}
+
+.alerta.ok {
+  border-top-color: var(--green);
+}
+
+.alerta.ok .alerta-ico {
+  background: var(--green-tint);
+  color: var(--green);
+}
+
+html.hc .alerta-ico {
+  border: 2px solid currentColor;
+}
+
+/* ---------- Formularios ---------- */
 
 label {
   display: block;
   font-weight: 700;
-  margin: 0.7rem 0 0.2rem;
+  margin: 0.8rem 0 0.25rem;
 }
 
 label.chk {
@@ -542,32 +554,50 @@ label.chk {
   font-weight: 400;
 }
 
-input[type=checkbox] {
-  width: 1.4rem;
-  height: 1.4rem;
-  flex: none;
+.hint {
+  color: var(--muted);
+  font-size: var(--fs-sm);
+  margin: 0 0 0.3rem;
 }
 
-/* Campos de texto: ocupan todo el ancho y miden al menos 44 px de alto */
-input:not([type=checkbox]):not([type=range]),
+input[type=checkbox] {
+  width: 1.6rem;
+  height: 1.6rem;
+  margin: 0.1rem 0 0;
+  flex: none;
+  accent-color: var(--blue);
+}
+
+input:not([type=checkbox]),
 select,
 textarea {
   width: 100%;
-  min-height: 44px;
-  padding: 0.5rem;
+  min-height: 48px;
+  padding: 0.5rem 0.75rem;
   border: 2px solid var(--bd);
   border-radius: 0.5rem;
   font: inherit;
-  background: var(--card);
+  background-color: var(--card);
   color: var(--tx);
 }
 
-input[type=range] {
-  width: 100%;
-  min-height: 44px;
+/* Desplegable con flecha propia y colores explícitos (modo oscuro de Windows). */
+select {
+  appearance: none;
+  padding-right: 2.75rem;
+  background-image: var(--flecha);
+  background-repeat: no-repeat;
+  background-position: right 0.75rem center;
+  background-size: 1.1rem;
+  cursor: pointer;
 }
 
-/* Un campo con error (lo marca JavaScript con aria-invalid) lleva borde terracota */
+input:not([type=checkbox]):hover,
+select:hover,
+textarea:hover {
+  border-color: var(--tx);
+}
+
 [aria-invalid=true] {
   border-color: var(--terra) !important;
 }
@@ -579,18 +609,19 @@ input[type=range] {
   margin: 0.2rem 0 0;
 }
 
-/* Botones: de relleno (principal), de borde (.s) y de peligro (.danger) */
+/* ---------- Botones ---------- */
+
 .btn {
   display: inline-flex;
-  gap: 0.4rem;
   align-items: center;
   justify-content: center;
-  min-height: 44px;
-  min-width: 44px;
-  padding: 0.5rem 1.3rem;
-  margin: 0.5rem 0.4rem 0.2rem 0;
+  gap: 0.5rem;
+  min-height: 48px;
+  min-width: 48px;
+  padding: 0.5rem 1.1rem;
+  margin: 0.5rem 0.5rem 0.2rem 0;
   border: 2px solid transparent;
-  border-radius: 999px;
+  border-radius: 0.6rem;
   background: var(--blue);
   color: var(--on);
   font: inherit;
@@ -615,44 +646,38 @@ input[type=range] {
   cursor: not-allowed;
 }
 
-/* Al pasar el cursor (":enabled" evita que reaccione un botón deshabilitado) */
-.btn:enabled:hover {
+/* :hover en lugar de :enabled:hover, para que los enlaces con forma de botón
+   (p. ej. "Llamar ahora") también reaccionen. */
+.btn:not(:disabled):hover {
   background: var(--blue-h);
 }
 
-.btn.s:enabled:hover {
+.btn.s:not(:disabled):hover {
   background: var(--hov);
-  text-decoration: underline;
+  color: var(--blue-h);
+  border-color: var(--blue-h);
 }
 
-.btn.danger:enabled:hover {
+.btn.danger:not(:disabled):hover {
   background: var(--terra-h);
 }
 
-.top nav a:hover {
-  text-decoration: underline;
+@media (prefers-reduced-motion: no-preference) {
+  .btn,
+  .top nav a,
+  input,
+  select,
+  textarea {
+    transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+  }
 }
 
-.hero .btn:hover {
-  background: #FFD24D;
-}
-
-.demo .btn:hover {
-  background: #2A3A6E;
-}
-
-html.hc .hero .btn:hover,
-html.hc .demo .btn:hover {
-  background: #ddd;
-}
-
-
-/* ---------- 6. ETIQUETAS, LISTAS, TABLAS Y PIE ---------- */
+/* ---------- Listas, etiquetas y tabla ---------- */
 
 hr {
   border: 0;
-  border-top: 1px solid var(--cb);
-  margin: 1rem 0;
+  border-top: 1px solid var(--line);
+  margin: 1.25rem 0;
 }
 
 .lista {
@@ -662,23 +687,53 @@ hr {
 }
 
 .lista li {
-  padding: 0.5rem 0;
-  border-bottom: 1px solid var(--cb);
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--line);
 }
 
-/* Etiquetas de estado: cada una lleva texto, no solo color */
+.lista li:last-child {
+  border-bottom: 0;
+}
+
+/* Historial: monto destacado, detalle debajo y estado a la derecha. */
+.mov {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.mov-monto {
+  display: block;
+  font-size: 1.15rem;
+}
+
+.mov-det {
+  display: block;
+  color: var(--muted);
+  font-size: var(--fs-sm);
+}
+
 .tag {
-  padding: 0.1rem 0.6rem;
+  display: inline-block;
+  padding: 0.1rem 0.7rem;
   border-radius: 1rem;
-  font-size: 0.85rem;
+  font-size: var(--fs-sm);
+  line-height: 1.4;
   font-weight: 700;
   color: #fff;
   white-space: nowrap;
 }
 
+/* "pendiente" → "Pendiente" sin tocar los datos. */
+.tag::first-letter {
+  text-transform: uppercase;
+}
+
 .tag.pendiente {
   background: var(--amber);
-  color: #121C3B;
+  color: var(--navy);
 }
 
 .tag.resuelta {
@@ -694,14 +749,12 @@ hr {
   color: #fff;
 }
 
-/* En alto contraste, las etiquetas son negras con borde blanco */
 html.hc .tag {
   background: #000 !important;
   color: #fff !important;
   border: 2px solid #fff;
 }
 
-/* La tabla del analista se desliza de lado en pantallas angostas */
 .tab {
   overflow-x: auto;
 }
@@ -720,195 +773,873 @@ caption {
 
 th,
 td {
-  padding: 0.5rem;
-  border-bottom: 1px solid var(--cb);
+  padding: 0.75rem 0.5rem;
+  border-bottom: 1px solid var(--line);
   text-align: left;
   vertical-align: top;
 }
 
-/* Casos de adultos mayores: borde ámbar a la izquierda (además de la etiqueta de texto) */
 tr.am td:first-child {
   border-left: 4px solid var(--amber);
 }
 
-footer {
-  margin-top: 2rem;
-  padding: 2rem 1rem;
-  text-align: center;
-  background: var(--head);
-  color: var(--headtx);
-}
-
-footer p {
-  margin: 0.2rem 0;
-}
-
-.pie-marca {
-  font-size: 1.3rem;
-}
-
-.pie-marca img {
-  display: inline-block;
-  width: 2.2rem;
-  height: 2.2rem;
-  padding: 0.15rem;
-  background: #fff;
-  border-radius: 50%;
-  vertical-align: middle;
-}
-
-
-/* ---------- 7. PESTAÑAS POR ROL ---------- */
-
-.tabs {
+.acciones {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
-  max-width: 72rem;
-  margin: 1rem auto 0;
-  padding: 0 1rem;
 }
 
-.tabs [role=tab] {
-  flex: 1 1 10rem; /* cada pestaña crece, pero mide al menos 10rem */
-  min-height: 48px;
-  border: 2px solid var(--blue);
-  border-radius: 999px;
-  background: transparent;
-  color: var(--blue);
-  font: inherit;
-  font-weight: 800;
-  cursor: pointer;
+.acciones .btn {
+  margin: 0;
 }
 
-.tabs [aria-selected=true] {
-  background: var(--blue);
-  color: var(--on);
+/* ---------- Pie, aviso flotante y diálogo ---------- */
+
+footer {
+  text-align: center;
+  color: var(--muted);
+  padding: 2rem 1rem;
+  border-top: 1px solid var(--line);
 }
 
-.tabs [role=tab][aria-selected=false]:hover {
-  background: var(--hov);
+footer p {
+  margin: 0 auto;
 }
 
-
-/* ---------- 8. AVISO EMERGENTE Y PANTALLAS GRANDES ---------- */
-
-/* Aviso (toast): oculto con opacity 0; JavaScript le agrega la clase "on" para mostrarlo */
 #toast {
   position: fixed;
   left: 50%;
   bottom: 1rem;
   transform: translateX(-50%);
   max-width: 92vw;
-  background: var(--head);
-  color: var(--headtx);
-  padding: 0.8rem 1.2rem;
-  border-radius: 0.6rem;
+  background: var(--navy);
+  color: #fff;
+  padding: 0.9rem 1.3rem;
+  border-radius: 0.8rem;
+  box-shadow: 0 8px 28px rgb(18 28 59 / 0.3);
   font-weight: 700;
   opacity: 0;
   pointer-events: none;
+}
+
+html.hc #toast {
+  background: #fff;
+  color: #000;
+  border: 2px solid #000;
 }
 
 #toast.on {
   opacity: 1;
 }
 
-/* Animación suave solo si la persona no pidió "reducir movimiento" en su dispositivo */
 @media (prefers-reduced-motion: no-preference) {
   #toast {
     transition: opacity 0.25s;
   }
 }
 
-/* Tablet (desde 768 px): tarjetas en 2 columnas, título más grande, menú en la misma línea */
+dialog {
+  max-width: min(32rem, 92vw);
+  border: 1px solid var(--cb);
+  border-radius: 1rem;
+  padding: 1.75rem;
+  background: var(--card);
+  color: var(--tx);
+  box-shadow: 0 16px 48px rgb(18 28 59 / 0.3);
+}
+
+html.hc dialog {
+  border: 2px solid #fff;
+}
+
+dialog::backdrop {
+  background: rgb(18 28 59 / 0.6);
+}
+
+dialog h2 {
+  font-size: 1.3rem;
+  line-height: 1.3;
+}
+
+dialog p {
+  color: var(--muted);
+}
+
+dialog .row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+/* ---------- Puntos de quiebre ---------- */
+
 @media (min-width: 48rem) {
-  /* La cabecera queda fija arriba al hacer scroll (en celular no, porque ocuparía mucho alto) */
-  .top {
-    position: sticky;
-  }
-
-  .a11y {
-    flex-basis: auto;
-    margin-left: auto; /* empuja los botones hacia la derecha */
-    justify-content: flex-end;
-  }
-
   .grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .grid3,
-  .pasos {
-    grid-template-columns: repeat(3, 1fr);
-  }
-
-  /* Rejilla con 3 tarjetas: la última ocupa las 2 columnas para no quedar sola */
-  .tres > :last-child {
-    grid-column: 1 / -1;
-  }
-
-  /* Portada en dos columnas: texto a la izquierda y búho a la derecha */
   .hero {
-    padding: 3.5rem 1rem;
-  }
-
-  .hero-in {
-    grid-template-columns: 1.3fr 0.7fr;
-    gap: 2rem;
-    text-align: left;
-  }
-
-  .hero-tx {
-    order: 1;
-  }
-
-  .buho {
-    order: 2;
-    width: 14rem;
-    height: 14rem;
-  }
-
-  .hero p {
-    margin-left: 0;
+    padding: 4rem 1rem 4.5rem;
   }
 
   .hero h1 {
-    font-size: 2.8rem;
-  }
-
-  .top nav {
-    overflow: visible;
+    font-size: var(--fs-h1-lg);
   }
 }
 
-/* Laptop (desde 1024 px): consejos en 4 columnas */
 @media (min-width: 64rem) {
   #tips {
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
   }
 
-  .tres {
-    grid-template-columns: repeat(3, 1fr);
-  }
+}
 
-  .tres > :last-child {
-    grid-column: auto;
+
+/* Resultado del análisis de mensajes. */
+.res-tit {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.res-tit .ico {
+  color: var(--terra);
+}
+
+.sin-js {
+  max-width: none;
+  margin: 0;
+  padding: 1rem;
+  background: var(--cream);
+  color: var(--navy);
+  font-weight: 700;
+  text-align: center;
+}
+
+/* ---------- Versión de prueba: mejoras nuevas ---------- */
+
+/* Texto solo para lector de pantalla. */
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Tamaño del texto en tres pasos. */
+.tam {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.tam .btn {
+  margin: 0;
+  min-width: 48px;
+  padding-inline: 0.6rem;
+}
+
+.tam-et {
+  font-weight: 700;
+  margin-right: 0.25rem;
+}
+
+.top .tam .btn.s[aria-pressed=true]::before {
+  content: none;
+}
+
+/* Guía de primera visita. */
+.guia {
+  background: var(--card);
+  color: var(--tx);
+  border-bottom: 3px solid var(--blue);
+  padding: 0.75rem 1rem 1rem;
+}
+
+.guia p,
+.guia ol {
+  max-width: 65ch;
+  margin: 0.25rem auto;
+}
+
+.guia ol {
+  padding-left: 1.5rem;
+}
+
+.guia .btn {
+  display: flex;
+  margin: 0.5rem auto 0;
+}
+
+/* Aviso de ejemplo en el hero (teléfono). */
+.telefono {
+  margin: 2rem auto 0;
+  max-width: 20rem;
+}
+
+.tel-pant {
+  background: var(--card);
+  color: var(--tx);
+  border: 3px solid var(--amber);
+  border-radius: 1.5rem;
+  padding: 1.1rem 1.25rem;
+  text-align: left;
+}
+
+.hero .tel-pant p {
+  max-width: none;
+  margin: 0 0 0.4rem;
+}
+
+.tel-tit {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 700;
+  color: var(--terra);
+}
+
+.tel-monto {
+  font-size: 1.8rem;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.tel-bot {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.tel-bot span {
+  flex: 1;
+  text-align: center;
+  padding: 0.5rem 0.25rem;
+  border-radius: 0.6rem;
+  font-weight: 700;
+  background: var(--blue);
+  color: var(--on);
+}
+
+.tel-bot .no {
+  background: var(--terra);
+}
+
+.telefono figcaption {
+  margin-top: 0.75rem;
+  font-size: var(--fs-sm);
+}
+
+/* Franja "Lo que TUKU nunca hace". */
+.nunca ul {
+  list-style: none;
+  margin: 1rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.nunca li {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+  max-width: none;
+  background: var(--card);
+  border: 1px solid var(--cb);
+  border-radius: 0.9rem;
+  padding: 1rem 1.25rem;
+  font-weight: 700;
+}
+
+.nunca .ico {
+  color: var(--terra);
+  width: 1.6rem;
+  height: 1.6rem;
+}
+
+@media (min-width: 48rem) {
+  .nunca ul {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
-/* Pantalla muy ancha (desde 1440 px): la cabecera cabe en una sola línea */
-@media (min-width: 90rem) {
-  .top {
-    flex-wrap: nowrap;
+/* Pasos tras reportar un fraude. */
+.pasos {
+  margin-top: 1rem;
+  padding: 1rem 1.25rem;
+  border: 2px solid var(--amber);
+  border-radius: 0.8rem;
+}
+
+.pasos-tit {
+  margin: 0 0 0.25rem;
+  font-size: var(--fs-h3);
+}
+
+.pasos ol {
+  margin: 0.25rem 0 0.5rem;
+  padding-left: 1.4rem;
+}
+
+/* Vista previa de lo que ve el familiar. */
+.prev-tit {
+  font-weight: 700;
+  margin: 1rem 0 0.25rem;
+}
+
+.prev {
+  border: 2px dashed var(--bd);
+  border-radius: 0.8rem;
+  padding: 0.75rem 1rem;
+}
+
+.prev p {
+  margin: 0.25rem 0;
+}
+
+.prev-h {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--terra);
+}
+
+.prev-nota {
+  color: var(--muted);
+  font-size: var(--fs-sm);
+}
+
+/* Modo prueba (?prueba). */
+.prueba {
+  max-width: 40rem;
+  margin: 1rem auto;
+  padding: 1rem;
+  border: 2px solid var(--blue);
+  border-radius: 0.8rem;
+  background: var(--card);
+}
+
+#cron {
+  font-size: 1.5rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Impresión: sin menú ni botones, en blanco y negro. */
+@media print {
+  .demo,
+  .guia,
+  .top,
+  .hero,
+  .nunca,
+  #toast,
+  dialog,
+  footer,
+  .btn,
+  .prueba {
+    display: none !important;
   }
 
-  .a11y {
-    margin-left: 1rem;
+  body {
+    background: #fff;
+    color: #000;
+  }
+
+  #tips {
+    display: block;
+  }
+
+  #tips .card {
+    break-inside: avoid;
+    margin-bottom: 1rem;
+    border: 2px solid #000;
+    box-shadow: none;
+  }
+}
+
+/* Con texto muy grande en pantallas de 320 px, que ninguna palabra ensanche la página. */
+h1,
+h2,
+h3,
+.btn {
+  overflow-wrap: anywhere;
+}
+
+#bImp {
+  margin-bottom: 1.25rem;
+}
+
+/* ---------- Varias páginas ---------- */
+
+a.logo {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Elegir rol en el inicio: tres tarjetas que son enlaces. */
+.roles-g {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 1rem;
+}
+
+.roles-g li {
+  max-width: none;
+}
+
+.rol-card {
+  display: block;
+  height: 100%;
+  padding: 1.25rem 1.5rem;
+  background: var(--card);
+  border: 2px solid var(--blue);
+  border-radius: 0.9rem;
+  color: var(--tx);
+  text-decoration: none;
+}
+
+.rol-card b {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-size: var(--fs-h3);
+  color: var(--blue);
+}
+
+.rol-card:hover {
+  background: var(--hov);
+}
+
+@media (min-width: 48rem) {
+  .roles-g {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* El inicio debe verse como una portada: el hero ocupa todo el ancho. */
+main > .hero {
+  max-width: none;
+}
+
+/* Celular: cabecera más compacta (menos filas). */
+@media (max-width: 47.99rem) {
+  .tam-et {
+    display: none;
+  }
+
+  .top nav a {
+    padding-inline: 0.6rem;
+  }
+}
+
+
+/* ---- MEJORA 1: "Cómo funciona" ---- */
+
+.como-pasos {
+  list-style: none;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 1.25rem;
+}
+
+.como-pasos li {
+  position: relative;
+  max-width: none;
+  background: var(--card);
+  border: 1px solid var(--cb);
+  border-radius: 1rem;
+  box-shadow: var(--shadow);
+  padding: 1.25rem;
+  text-align: center;
+}
+
+.paso-num {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  margin: 0 auto 0.75rem;
+  border-radius: 50%;
+  background: var(--amber);
+  color: var(--navy);
+  font-size: 1.5rem;
+  font-weight: 800;
+}
+
+.paso-emo {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.como-pasos p {
+  max-width: none;
+  margin: 0;
+  font-weight: 700;
+}
+
+.como-cta {
+  max-width: none;
+  margin: 1.5rem 0 0;
+  text-align: center;
+}
+
+/* Línea conectora entre los círculos, solo en pantallas anchas. */
+@media (min-width: 48rem) {
+  .como-pasos {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .como-pasos li:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    top: calc(3rem - 1.5px);
+    left: calc(50% + 2rem);
+    width: calc(100% + 1.25rem - 4rem);
+    height: 3px;
+    background: var(--amber);
+  }
+}
+
+/* Con texto muy grande, los pasos pasan a una columna y se quita la línea. */
+html.xl .como-pasos {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+html.xl .como-pasos li::after {
+  display: none;
+}
+
+/* ---- MEJORA 2: animación de entrada en el hero ---- */
+
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero .buho {
+    animation: fadeInDown 0.5s ease-out both;
+  }
+
+  .hero h1 {
+    animation: fadeInUp 0.6s ease-out 0.15s both;
+  }
+
+  .hero > p {
+    animation: fadeInUp 0.6s ease-out 0.25s both;
+  }
+
+  .hero > .btn {
+    animation: fadeInUp 0.6s ease-out 0.35s both;
+  }
+
+  .hero .telefono {
+    animation: fadeInUp 0.7s ease-out 0.45s both;
+  }
+}
+
+/* ---- MEJORA 3: teléfono animado (solo CSS) ---- */
+
+/* La alerta y el estado "reportado" ocupan el mismo lugar y se alternan. */
+.tel-escena {
+  display: grid;
+}
+
+.tel-escena > * {
+  grid-area: 1 / 1;
+}
+
+.tel-estado {
+  align-self: center;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem;
+  border: 2px solid var(--terra);
+  border-radius: 0.8rem;
+  background: var(--terra-tint);
+  color: var(--tx);
+  opacity: 0;
+}
+
+.tel-pto {
+  flex: none;
+  font-size: 1.4rem;
+  line-height: 1;
+}
+
+/* Ciclo de 6 s: 0–2 s alerta (toque en "No fui yo" a 1,5 s) · 2–3,5 s fraude reportado ·
+   3,5–4 s desaparece · 4–6 s pausa con la alerta de nuevo. */
+@keyframes tel-alerta {
+  0%, 32% { opacity: 1; }
+  36%, 58% { opacity: 0; }
+  66%, 100% { opacity: 1; }
+}
+
+@keyframes tel-estado {
+  0%, 32% { opacity: 0; }
+  36%, 58% { opacity: 1; }
+  66%, 100% { opacity: 0; }
+}
+
+@keyframes tel-toque {
+  0%, 24% { filter: brightness(1); }
+  27%, 33% { filter: brightness(0.75); }
+  36%, 100% { filter: brightness(1); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tel-alerta {
+    animation: tel-alerta 6s linear 1.2s infinite both;
+  }
+
+  .tel-estado {
+    animation: tel-estado 6s linear 1.2s infinite both;
+  }
+
+  .tel-bot .no {
+    animation: tel-toque 6s linear 1.2s infinite both;
+  }
+
+  /* Quien quiera leerlo con calma puede detener la animación con el puntero. */
+  .telefono:hover .tel-alerta,
+  .telefono:hover .tel-estado,
+  .telefono:hover .tel-bot .no {
+    animation-play-state: paused;
+  }
+}
+
+/* ---- MEJORA 4: preguntas frecuentes (acordeón nativo) ---- */
+
+.faq-lista {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+
+.faq-lista details {
+  background: var(--card);
+  border: 1px solid var(--cb);
+  border-radius: 1rem;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.faq-lista summary {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 48px;
+  padding: 1rem;
+  background: var(--card);
+  border-bottom: 1px solid transparent;
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;
+}
+
+.faq-lista summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-lista summary::before {
+  content: "▸" / "";
+  flex: none;
+  color: var(--blue);
+  font-size: 1.2em;
+  line-height: 1;
+}
+
+.faq-lista details[open] summary {
+  border-bottom-color: var(--line);
+}
+
+.faq-lista details[open] summary::before {
+  transform: rotate(90deg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .faq-lista summary::before {
+    transition: transform 0.2s ease-out;
+  }
+}
+
+.faq-resp {
+  padding: 1rem 1.25rem;
+  background: var(--bg);
+  color: var(--muted);
+}
+
+.faq-resp p {
+  max-width: none;
+  margin: 0;
+}
+
+/* ---- MEJORA 5: modo oscuro automático ---- */
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg: #0F1623;
+    --card: #1A2236;
+    --tx: #E8EDF5;
+    --muted: #9BA8BC;
+    --bd: #3A4558;
+    --cb: #4A5568;
+    --line: #2A3448;
+    --cream: #2A2010;
+    --terra-tint: #2A1510;
+    --green-tint: #0F2018;
+    --shadow: 0 2px 6px rgb(0 0 0 / 0.3), 0 8px 24px rgb(0 0 0 / 0.3);
+    --head: #1A2236;
+    --headtx: #E8EDF5;
+    --hov: #1E2D4A;
+
+    /* Los acentos oscuros no se leen sobre fondo oscuro: versiones claras (como en alto contraste)
+       y texto oscuro encima de ellas. */
+    --blue: #8DB8FF;
+    --blue-h: #B5D2FF;
+    --terra: #FF9A85;
+    --terra-h: #FFC2B5;
+    --green: #8BE5AA;
+    --on: #0B1220;
+    --flecha: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23E8EDF5' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  }
+
+  .hero {
+    background: radial-gradient(ellipse 80% 60% at 50% 0%, #0D1830 0%, #070D1E 70%);
+  }
+
+  /* Colores que estaban escritos a mano para el modo claro. */
+  .demo,
+  .sin-js {
+    color: var(--tx);
+  }
+
+  .demo .btn {
+    color: var(--tx);
+    border-color: var(--tx);
+  }
+
+  .demo .btn:not(:disabled):hover {
+    background: var(--tx);
+    color: var(--bg);
+  }
+
+  .demo :focus-visible {
+    outline-color: var(--tx);
+  }
+
+  .tag {
+    color: var(--on);
+  }
+
+  .tag.am {
+    background: var(--hov);
+    color: var(--tx);
+    border: 1px solid var(--tx);
+  }
+
+  .top .btn.s[aria-pressed=true],
+  .top .btn.s[aria-pressed=true]:not(:disabled):hover {
+    background: var(--blue);
+    color: var(--on);
+    border-color: var(--blue);
+  }
+
+  .top nav a[aria-current],
+  .top nav a[aria-current]:hover {
+    color: var(--on);
+  }
+
+  #toast {
+    background: var(--tx);
+    color: var(--bg);
+  }
+}
+
+/* ---- MEJORA 6: menú hamburguesa en celular (solo en el inicio) ---- */
+
+.menu-btn {
+  display: none;
+}
+
+@media (max-width: 47.99rem) {
+  .top.con-menu .logo {
+    order: 1;
+  }
+
+  .top.con-menu .menu-btn {
+    display: inline-flex;
+    order: 2;
+    margin: 0 0 0 auto;
+  }
+
+  .top.con-menu .a11y {
     order: 3;
+    flex-basis: 100%;
+    margin-left: 0;
   }
 
-  .top nav {
-    flex-basis: auto;
-    margin-left: auto;
+  .top.con-menu nav {
+    order: 4;
+    flex-basis: 0;
+  }
+
+  .top.con-menu ul#menu {
+    display: none;
+  }
+
+  .top.con-menu ul#menu.abierto {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: var(--head);
+    border-bottom: 2px solid var(--line);
+    box-shadow: var(--shadow);
+    padding: 0.5rem 1rem;
+    z-index: 50;
+  }
+
+  .top.con-menu ul#menu.abierto a {
+    width: 100%;
   }
 }
