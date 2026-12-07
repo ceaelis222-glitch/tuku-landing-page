@@ -1,2 +1,141 @@
 <!DOCTYPE html>
-<html lang="es"><head><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=pages/index.html"><title>TUKU</title></head><body><a href="pages/index.html">Ir a TUKU</a></body></html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Conecta Empleo | Estudiantes y recién egresados</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="index.html" class="brand">
+        <img src="img/logo.svg" alt="Logo Conecta Empleo" width="38" height="38" />
+        <span>Conecta Empleo</span>
+      </a>
+      <nav class="nav-tabs" aria-label="Navegación por perfil">
+        <a href="index.html" class="nav-tab active">Estudiantes</a>
+        <a href="profesionales.html" class="nav-tab">Profesionales</a>
+        <a href="perfil.html" class="nav-tab">Perfil y privacidad</a>
+      </nav>
+      <span id="systemStatusPill" class="status-pill">En proceso</span>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <div>
+        <div class="hero-kicker">01 / Primer empleo y prácticas</div>
+        <h1>Encuentra tu primer empleo</h1>
+        <p>Descubre vacantes que encajan contigo y verifica qué requisitos necesitas antes de postular.</p>
+      </div>
+      <img src="img/hero-graphic.svg" alt="" class="hero-graphic" />
+    </div>
+  </section>
+
+  <main class="main-container">
+    <section class="filter-bar" aria-label="Filtros de vacantes">
+      <div class="filter-group">
+        <select class="select-control" aria-label="Carrera">
+          <option>Carrera: Ingeniería y TI</option>
+          <option>Carrera: Administración</option>
+          <option>Carrera: Diseño y Comunicaciones</option>
+        </select>
+        <select class="select-control" aria-label="Nivel">
+          <option>Nivel: Prácticas / Inicial</option>
+          <option>Nivel: Junior</option>
+        </select>
+        <select class="select-control" aria-label="Rango salarial">
+          <option>Sueldo: S/ 1,500 – S/ 2,800</option>
+          <option>Sueldo: S/ 2,800 – S/ 4,000</option>
+        </select>
+      </div>
+      <label class="toggle-check">
+        <input type="checkbox" id="onlyMetReq" />
+        <span>Solo requisitos cumplidos</span>
+      </label>
+    </section>
+
+    <div class="content-grid">
+      <section class="stack-col" aria-label="Vacantes recomendadas">
+        <div class="section-header">
+          <h2>Vacantes para ti</h2>
+          <span class="badge-soft">Nivel inicial</span>
+        </div>
+
+        <article class="card">
+          <div class="job-top">
+            <span class="company-name">Brújula Data</span>
+            <span class="match-badge">92 % compatible</span>
+          </div>
+          <h3 class="job-title">Analista de datos Jr.</h3>
+          <p class="job-meta">Híbrido · Lima · S/ 2,400 al mes</p>
+          <div class="job-actions">
+            <button type="button" class="btn-primary js-apply-btn">Postular ahora →</button>
+            <span class="req-ok">✓ Requisitos obligatorios cumplidos</span>
+          </div>
+        </article>
+
+        <article class="card" id="blockedJobCard">
+          <div class="job-top">
+            <span class="company-name">Nexo Digital</span>
+            <span class="match-badge">76 % compatible</span>
+          </div>
+          <h3 class="job-title">Analista de soporte Jr.</h3>
+          <p class="job-meta">Remoto · Lima · S/ 2,600 al mes</p>
+          <div class="alert-warning">
+            ⚠ Falta un requisito obligatorio: certificación ITIL 4 Foundation.
+          </div>
+          <div class="job-actions">
+            <button type="button" class="btn-primary" disabled>Postular ahora →</button>
+            <span class="req-blocked">Bloqueado para evitar error de postulación</span>
+          </div>
+        </article>
+      </section>
+
+      <aside class="stack-col">
+        <section class="ai-card" aria-label="Asistente de coincidencia con IA">
+          <div class="ai-badge">✦ Asistente IA</div>
+          <h3>Asistente de coincidencia y requisitos</h3>
+          <p id="aiContent1">
+            Analista de datos Jr. encaja con tu carrera y nivel de SQL. Para la vacante de soporte todavía te falta la certificación ITIL 4.
+          </p>
+          <div class="ai-actions">
+            <button type="button" class="btn-navy-ghost" id="editCriteriaBtn">Editar criterios</button>
+            <button type="button" class="btn-navy-ghost" id="toggleAi1">Ocultar sugerencia</button>
+          </div>
+        </section>
+
+        <section class="card" aria-label="Guía de habilidades a mejorar">
+          <div class="section-header">
+            <h2>Guía de habilidades a mejorar</h2>
+          </div>
+          <div class="list-item">
+            <div class="item-icon">SQL</div>
+            <div>
+              <strong>SQL para análisis de datos</strong>
+              <p class="job-meta">Curso corto · 4 horas · Refuerza tu perfil</p>
+            </div>
+          </div>
+          <div class="list-item">
+            <div class="item-icon">ITIL</div>
+            <div>
+              <strong>ITIL 4 Foundation</strong>
+              <p class="job-meta">Certificación · Requisito clave en Nexo Digital</p>
+            </div>
+          </div>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <span>CONECTA EMPLEO · Plataforma de Empleabilidad</span>
+      <span>Segmento 1: Estudiantes y recién egresados</span>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

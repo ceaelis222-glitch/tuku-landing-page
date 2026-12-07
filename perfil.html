@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Conecta Empleo | Perfil, accesibilidad y privacidad</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="index.html" class="brand">
+        <img src="img/logo.svg" alt="Logo Conecta Empleo" width="38" height="38" />
+        <span>Conecta Empleo</span>
+      </a>
+      <nav class="nav-tabs" aria-label="Navegación por perfil">
+        <a href="index.html" class="nav-tab">Estudiantes</a>
+        <a href="profesionales.html" class="nav-tab">Profesionales</a>
+        <a href="perfil.html" class="nav-tab active">Perfil y privacidad</a>
+      </nav>
+      <span class="status-pill">Mi espacio · 03</span>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <div>
+        <div class="hero-kicker">03 / Tu perfil, tus reglas</div>
+        <h1>Tu perfil, a tu ritmo</h1>
+        <p>Usa los datos que ya guardaste sin repetir formularios y decide exactamente quién puede verlos.</p>
+      </div>
+      <img src="img/hero-graphic.svg" alt="" class="hero-graphic" />
+    </div>
+  </section>
+
+  <main class="main-container">
+    <section class="filter-bar" aria-label="Opciones de lectura cómoda">
+      <span><strong>Lectura y accesibilidad:</strong> ajusta el tamaño de texto para navegar cómodo en móvil o computadora.</span>
+      <label class="toggle-check">
+        <input type="checkbox" id="largeTextToggle" />
+        <span>Activar letra más grande</span>
+      </label>
+    </section>
+
+    <div class="content-grid">
+      <div class="stack-col">
+        <section class="card" aria-label="Formulario corto en pasos">
+          <div class="job-top">
+            <span class="match-badge" id="stepLabel">PASO 1 DE 3</span>
+            <span class="badge-soft">Datos reutilizados automáticamente</span>
+          </div>
+
+          <div class="steps-bar" aria-hidden="true">
+            <div class="step-seg done"></div>
+            <div class="step-seg" id="stepSeg2"></div>
+            <div class="step-seg"></div>
+          </div>
+
+          <h2 style="color: #0F2342; margin-bottom: 0.35rem;">Confirma tus datos</h2>
+          <p class="job-meta">No tienes que escribirlos de nuevo. Tomamos esta información de tu perfil guardado.</p>
+
+          <div class="form-field">
+            <label for="userNameInput">Nombre completo</label>
+            <input type="text" id="userNameInput" value="Carmen Paredes" />
+          </div>
+
+          <div class="form-field">
+            <label for="userEmailInput">Correo electrónico</label>
+            <input type="email" id="userEmailInput" value="carmen.paredes@correo.com" />
+          </div>
+
+          <button type="button" class="btn-primary" id="saveStepBtn">Guardar y continuar →</button>
+          <div id="stepFeedback" class="feedback-banner"></div>
+        </section>
+
+        <section class="ai-card" aria-label="Asistente de lenguaje claro con IA">
+          <div class="ai-badge">✦ Asistente IA</div>
+          <h3>Asistente de lenguaje claro y ayuda guiada</h3>
+          <p>Tú decides si quieres ver explicaciones sencillas mientras completas tu perfil.</p>
+          <div id="aiHelpText3" style="background: rgba(255,255,255,0.08); padding: 0.75rem; border-radius: 10px; margin-bottom: 1rem;">
+            <strong>¿Qué significa «modalidad híbrida»?</strong>
+            <p style="margin: 0.25rem 0 0; font-size: 0.88rem;">Es cuando trabajas unos días desde casa y otros días en la oficina.</p>
+          </div>
+          <div class="ai-actions">
+            <button type="button" class="btn-navy-ghost" id="pauseAi3">Pausar ayuda</button>
+            <button type="button" class="btn-primary" id="reviewBeforeSendBtn">Revisar antes de enviar</button>
+          </div>
+        </section>
+      </div>
+
+      <aside class="card" aria-label="Control de privacidad">
+        <div class="section-header">
+          <h2>Privacidad y quién ve mis datos</h2>
+        </div>
+        <p class="job-meta">Tu perfil no es público. Tú eliges qué compartir con cada empresa.</p>
+
+        <div class="privacy-row">
+          <strong>Nombre y correo</strong>
+          <p class="job-meta" style="margin-bottom: 0.45rem;">Se comparten solo con la empresa donde confirmes una postulación.</p>
+          <span class="badge-soft">Solo empresas donde postulo</span>
+        </div>
+
+        <div class="privacy-row">
+          <strong>Currículum (CV) y certificados</strong>
+          <p class="job-meta" style="margin-bottom: 0.55rem;">Actualmente en modo privado. Cámbialo con un clic cuando quieras.</p>
+          <button type="button" class="btn-outline" id="cvPrivacyBtn">Solo yo · Compartir</button>
+        </div>
+
+        <div class="alert-warning" style="margin-top: 1rem; margin-bottom: 0;">
+          🔒 Tu documento de identidad nunca se comparte automáticamente.
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <span>CONECTA EMPLEO · Plataforma de Empleabilidad</span>
+      <span>Segmento 3: Accesibilidad, movilidad y privacidad</span>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

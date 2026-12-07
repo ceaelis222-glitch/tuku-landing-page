@@ -1,24 +1,19 @@
-# TUKU — landing multipágina
+# Conecta Empleo — Examen Final (EB1) · HCI for UX Design (1ASI0784)
 
-**Sitio desplegado (GitHub Pages):** https://ceaelis222-glitch.github.io/tuku-landing-page/
-Prototipo académico (HCI for UX Design). HTML, CSS y JavaScript puros; sin librerías.
+Implementación web de la propuesta UX/UI para **Conecta Empleo**, una plataforma digital orientada a facilitar el acceso a oportunidades laborales, programas de capacitación, certificaciones, mentorías y eventos de networking, aplicando principios de Interacción Humano-Computador (HCI) y Diseño Centrado en el Usuario (DCU).
 
-## Páginas (carpeta `pages/`)
-| Página | Para quién | Contenido |
-|---|---|---|
-| index.html | todos | portada, "lo que TUKU nunca hace", elegir rol |
-| mi-panel.html | adulto mayor | alerta pendiente, pasos tras reportar, historial |
-| verificar.html | adulto mayor | revisar un mensaje (con ejemplos) y reportar fraude |
-| aprender.html | adulto mayor y familiar | consejos (se pueden imprimir) |
-| configuracion.html | adulto mayor | familiares, monto, qué ve la familia (vista previa), pausa |
-| registro.html | adulto mayor | cuenta, invitación y consentimiento |
-| familia.html | familiar | rol, estado, seguimiento, mensajes, emergencia |
-| analista.html | analista | cola de casos |
+## Segmentos e interfaces
+1. **Estudiantes y recién egresados (`index.html`):** búsqueda con filtros de compatibilidad y requisitos claros, confirmación y seguimiento del estado de postulaciones, guía de habilidades y asistencia de coincidencia previa a postular.
+2. **Profesionales con experiencia (`profesionales.html`):** exploración de sectores compatibles según experiencia, comparador de ofertas, organizador de oportunidades y fechas límite, y sugeridor de rutas de aprendizaje.
+3. **Búsqueda móvil, baja experiencia digital y privacidad (`perfil.html`):** diseño adaptable y legible, pasos breves sin repetir datos, control claro de privacidad y permisos, y asistencia de lenguaje claro y ayuda guiada.
 
-## JavaScript (carpeta `js/`)
-- `data.js`: datos de ejemplo.
-- `comun.js`: lo que usan todas las páginas (estado guardado, avisos, confirmaciones, accesibilidad, voz, menú, modo prueba).
-- Un archivo por página: `panel.js`, `verificar.js`, `aprender.js`, `configuracion.js`, `registro.js`, `familia.js`, `analista.js`, `inicio.js`.
+## Paleta de colores (Regla 60-30-10)
+- **Dominante (60 %):** Blanco (`#F7F5F0`)
+- **Secundario (30 %):** Azul marino (`#0F2342`)
+- **Acento (10 %):** Ámbar (`#F59E0B`)
 
-El estado se guarda en `localStorage` y se comparte entre páginas. El menú muestra solo las páginas del rol elegido.
-Modo prueba: agregar `?prueba` a la dirección (el cronómetro sigue contando al cambiar de página).
+## Estructura del proyecto
+- `index.html`, `perfil.html`, `profesionales.html`: vistas principales de la interfaz.
+- `css/`: hojas de estilo y reglas de adaptación visual/responsiva.
+- `js/`: lógica de interacción y simulaciones de asistencia.
+- `img/`: recursos gráficos del proyecto.
